@@ -1,10 +1,10 @@
 # Task Acceptance Protocol
 * **Document ID**: UESF-PROT-004
 * **Canonical Path**: protocols/TASK_ACCEPTANCE_PROTOCOL.md
-* **Version**: 0.1.0
+* **Version**: 0.2.0
 * **Status**: Verified
 * **Owner**: CTO
-* **Last Updated**: 2026-11-16
+* **Last Updated**: 2026-12-08
 
 ## 1. Purpose
 Define the formal review criteria, acceptance authority tiers, and sign-off workflow required to transition a task from `IN_REVIEW` to `ACCEPTED`.
@@ -21,6 +21,7 @@ Applies to all tasks registered in `management/ACTIVE_TASKS.md`.
    * Complete Evidence Package (`protocols/EVIDENCE_SUBMISSION_PROTOCOL.md`) is attached.
    * Every acceptance criterion in the Task Contract is marked `Verified` (not merely `Reported` or `Inferred`).
    * Separation of duties (`policies/VERIFICATION_POLICY.md`) was respected.
+   * Proportional modularity & boundary invariants (`core/UNIVERSAL_AGENT_OPERATING_MODEL.md` Rule `7.`) are preserved without unauthorized cross-module coupling, and for any `Standard-Contract` task that alters module topology, cross-module dependencies, public interfaces, or data flows, the canonical architecture blueprint registered in `KNOWLEDGE_MAP.md` (`docs/ARCHITECTURE.md` / `ARCH-001`) is verified synchronized with the implementation.
    * Any discovered knowledge updates have been submitted or synchronized (`protocols/KNOWLEDGE_SYNCHRONIZATION.md`).
 3. **Rejection & Remediation Loop**: If any acceptance criterion lacks verification evidence or violates policy, the reviewer MUST transition the task back to `IN_PROGRESS` with explicit remediation findings.
 

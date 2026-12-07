@@ -1,10 +1,10 @@
 # Universal Engineering Skills Framework (UESF)
 * **Document ID**: UESF-CORE-001
 * **Canonical Path**: README.md
-* **Version**: 0.9.4
+* **Version**: 0.9.5
 * **Status**: Verified
 * **Owner**: CTO
-* **Last Updated**: 2026-11-23
+* **Last Updated**: 2026-12-08
 
 ## 1. What Is UESF & Why Use It?
 
@@ -34,9 +34,9 @@ Run the cross-platform Node.js CLI installer (requires **Node.js >= 18**). It au
 
 * **Option B — Install a Specific UESF Version or Tag:**
   ```sh
-  npx --yes github:m-ebrahimzadeh/uesf#v0.9.4 install
+  npx --yes github:m-ebrahimzadeh/uesf#v0.9.5 install
   # Or from a local clone:
-  node bin/uesf.mjs install --version 0.9.4
+  node bin/uesf.mjs install --version 0.9.5
   ```
 
 * **Option C — Local Clone & Contributor CLI:**
@@ -83,13 +83,13 @@ What `/uesf-init` (`workflows/INIT_WORKFLOW.md`) does automatically:
 | :--- | :--- | :--- | :--- |
 | **`uesf-discovery`** (`/uesf-discovery`) | **Discovery** (`roles/discovery/SKILL.md`) | **`A0` (Read-Only Lock)** | **Start here for new ideas or ambiguous features.** Extracts true intent, challenges assumptions, checks conflicts against existing architecture/decisions, and iterates until you say *"Approved"*. |
 | **`uesf-cto`** (`/uesf-cto`) | **CTO** (`roles/cto/SKILL.md`) | `A2` (`A3` Human-Gated) | **Technical governance & task contracting.** Translates approved discovery briefs into `TASK-XXX` contracts, records `DEC-XXX` decisions, and performs milestone acceptance. |
-| **`uesf-architect`** (`/uesf-architect`) | **Architect** (`roles/architect/SKILL.md`) | `A1` / `A2` | **System & interface design.** Designs module boundaries, API/schema contracts, and architectural trade-offs; performs Tier 1 design reviews. |
+| **`uesf-architect`** (`/uesf-architect`) | **Architect** (`roles/architect/SKILL.md`) | `A1` / `A2` | **System, modular boundary & `docs/ARCHITECTURE.md` design.** Designs extractable module seams, API/schema contracts, and the canonical living architecture blueprint (`ARCH-001`); performs Tier 1 design reviews. |
 | **`uesf-developer`** (`/uesf-developer`) | **Developer** (`roles/developer/SKILL.md`) | `A1` / `A2` | **Feature & fix implementation.** Writes production code and unit tests on dedicated Git branches strictly within an approved `TASK-XXX` contract. |
 | **`uesf-qa`** (`/uesf-qa`) | **QA** (`roles/qa/SKILL.md`) | `A1` / `A2` | **Independent verification & quality sign-off.** Audits deliverables against acceptance criteria, runs regression/edge-case tests, and issues Tier 1 review verdicts. |
 | **`uesf-devops`** (`/uesf-devops`) | **DevOps** (`roles/devops/SKILL.md`) | `A1` / `A2` | **CI/CD, build & repository automation.** Maintains build scripts, environment tooling, release packaging, and authorized branch merges. |
 | **`uesf-security`** (`/uesf-security`) | **Security** (`roles/security/SKILL.md`) | `A1` / `A2` | **Threat modeling & security gates.** Audits authentication, permissions, dependencies, secret hygiene, and untrusted input boundaries (`policies/SECURITY_POLICY.md`). |
 | **`uesf-sre`** (`/uesf-sre`) | **SRE** (`roles/sre/SKILL.md`) | `A1` / `A2` | **Reliability, observability & rollback readiness.** Verifies health probes, telemetry, latency/error budgets, and safe rollback procedures. |
-| **`uesf-documentation`** (`/uesf-documentation`) | **Documentation** (`roles/documentation/SKILL.md`) | `A1` | **Technical docs & index maintenance.** Keeps approved specifications, `KNOWLEDGE_MAP.md` routing tables, and READMEs synchronized without altering policy decisions. |
+| **`uesf-documentation`** (`/uesf-documentation`) | **Documentation** (`roles/documentation/SKILL.md`) | `A1` / `A2` | **Project-adaptive `--readme` & technical docs.** Invoked with `--readme` to author/upgrade beginner-friendly, visually clear `README.md` entrypoints, and keeps approved specs and `KNOWLEDGE_MAP.md` synchronized without altering normative policy decisions. |
 
 ### 3.3 How to Invoke Commands in Each Agent Platform
 Starting in `v0.7.0` (`DEC-028`, `DEC-029`), `bin/uesf.mjs` installs UESF via each coding agent's **native single-skill directory** (`SKILL.md` with strict 2-key YAML frontmatter and zero duplicate command directories; `adapters/README.md`), plus flat `~/Documents/Cline/Workflows/uesf-<name>.md` `/` menu workflow triggers for Cline:
@@ -152,15 +152,15 @@ UESF never mixes its own framework files with your application code and never fo
 
 ```text
 your-project/
-├── README.md                        # Standard project overview
+├── README.md                        # Self-sufficient front door (created/upgraded via /uesf-documentation --readme)
 ├── docs/                            # DOMAIN 2: Permanent Project Documentation (Native Repo Paths)
-│   ├── architecture/                # System architecture, diagrams & domain models
+│   ├── ARCHITECTURE.md              # Canonical living architecture blueprint (ARCH-001, owned by /uesf-architect)
 │   ├── specs/                       # Technical & feature specifications
 │   ├── product/                     # Product requirements (PRDs)
 │   └── ROADMAP.md                   # High-level product roadmap
 └── .uesf/                           # DOMAIN 3: Operational State & Governance Control Plane
-    ├── EXTENSION.md                 # Project profile, remote URL/branch, tech stack & quality gates
-    ├── KNOWLEDGE_MAP.md             # Routing index pointing to docs/... so agents load only what they need
+    ├── EXTENSION.md                 # Concise delta-only profile, quality gates & pointer to ARCH-001
+    ├── KNOWLEDGE_MAP.md             # Routing index pointing to README.md & docs/... so agents load on demand
     ├── ACTIVE_TASKS.md              # Active task contracts (TASK-001, TASK-002...) & states
     ├── DECISION_LOG.md              # Architectural decisions (DEC-001...) & open questions (OQ-001...)
     ├── CONTEXT_SNAPSHOT.md          # 100% machine-generated snapshot (auto-updated on every git commit)

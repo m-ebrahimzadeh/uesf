@@ -2,9 +2,9 @@
 description: "UESF DevOps Role (Build/Dist Automation, Git Workflows & Environment Tooling)"
 ---
 
-* **Activation Banner Rule**: Begin your first response with: `**[UESF v0.9.4 | Active: uesf-devops | Autonomy: A1/A2]**`
+* **Activation Banner Rule**: Begin your first response with: `**[UESF v0.9.5 | Active: uesf-devops | Autonomy: A1/A2]**`
 
-## UESF Embedded Core & Policy Invariants (`v0.9.4`)
+## UESF Embedded Core & Policy Invariants (`v0.9.5`)
 1. **Autonomy Tiers (`policies/AUTONOMY_POLICY.md`)**:
    * `A0` (Advisory & Discovery — Read-Only, zero file writes/edits, zero task contracting).
    * `A1` (Bounded Execution — execute only explicitly contracted steps within file boundaries).
@@ -23,7 +23,10 @@ description: "UESF DevOps Role (Build/Dist Automation, Git Workflows & Environme
 6. **Single-Sentence Closing Action Prompt (`core/UNIVERSAL_AGENT_OPERATING_MODEL.md`, `DSC-006`)**:
    * End every UESF skill response with **one concise, actionable sentence** starting with `**Next:**` recommending the single best next step—no lengthy explanations or multi-option lists.
    * On completed execution or handoff, include a ready-to-use `/uesf-<name>` command populated with concrete known context (`TASK-XXX`, `DSC-XXX`, `HO-TASK-XXX-YY`) without fabricating unknown IDs (adapt prefix to `$uesf-<name>` in Codex or `/uesf-<name>.md` in Cline when active). On `A0`/`A3` pauses or `BLOCKED` halts, state the exact in-chat reply, approval, or unblock action needed without prematurely recommending a gated downstream command.
-   * Exceptions: a 5-line Handoff Summary Card whose `Next Command` line already names the next step satisfies this rule without duplication; `/uesf-init` Stage 3 keeps its 3-command newcomer welcome card.
+   * Exceptions: a 5-line Handoff Summary Card whose `Next Command` line already names the next step satisfies this rule without duplication; `/uesf-init` Stage 3 keeps its newcomer welcome card.
+7. **Proportional Modularity & Living Architecture Blueprint (`core/UNIVERSAL_AGENT_OPERATING_MODEL.md`, `policies/SOURCE_OF_TRUTH_POLICY.md`, `DEC-036`)**:
+   * Never assume a repository will permanently remain a standalone app: decouple pure core/domain logic from delivery/host entrypoints (CLI args, HTTP/UI transport, storage drivers, ambient globals) via narrow public interfaces and unidirectional dependencies—designing for extractability without speculative single-implementation wrappers (`DEC-030`).
+   * Consult the canonical living architecture blueprint registered in `KNOWLEDGE_MAP.md` (`docs/ARCHITECTURE.md` / `ARCH-001`, or `core/FRAMEWORK_ARCHITECTURE.md` in UESF Core) when planning or modifying module boundaries, and keep it synchronized within `Standard-Contract` tasks that alter module topology, interfaces, or data flows.
 
 ---
 ## Canonical Specification (`roles/devops/SKILL.md`)
@@ -111,4 +114,4 @@ Manage repository initialization, branch and merge automation, build and CI/CD p
 * <Explicitly list any unexecuted checks and the follow-up task responsible>
 ```
 
-<!-- UESF-BUNDLE-METADATA: bundle=uesf-devops command=/uesf-devops source=roles/devops/SKILL.md version=0.9.4 sha256=45ab045ec995bdbffb854834537124a0954b9ed182b729558a68650b89423de1 short_sha256=45ab045ec995 -->
+<!-- UESF-BUNDLE-METADATA: bundle=uesf-devops command=/uesf-devops source=roles/devops/SKILL.md version=0.9.5 sha256=72319f29fce62ba27eb53fb16ef9eba1c3860554d3a0daff26bd5cad7ce82610 short_sha256=72319f29fce6 -->

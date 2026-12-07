@@ -2,9 +2,9 @@
 > **NON-AUTHORITATIVE DERIVED ARTIFACT — DO NOT EDIT MANUALLY**
 > Generated deterministically by `bin/uesf.mjs sync-snapshot` per `policies/SOURCE_OF_TRUTH_POLICY.md` (`DEC-023`, `DEC-026`).
 > * **Canonical Control Plane**: `management/`
-> * **Snapshot Version**: `0.9.4`
-> * **Source-Ledger-SHA256**: `1c4511d72e16b6b1651ae147dab94f72093b298b438f11a4cf4ba55162f7f582` (`1c4511d72e16`)
-> * **Last Ledger Update**: `2026-11-23`
+> * **Snapshot Version**: `0.9.5`
+> * **Source-Ledger-SHA256**: `c1b1166302e424a3a306cdf88f7ee39f7b648f58b6c9d82564d16c14045bdc57` (`c1b1166302e4`)
+> * **Last Ledger Update**: `2026-12-08`
 
 ## 1. Empirically Verified Repository Facts (`[VERIFIED_BY_GIT_AND_FS_PROBE]`)
 * **Canonical Specification Files on Disk**: `59`
@@ -12,8 +12,8 @@
 * **Missing Registered Files on Disk**: `0`
 * **Unindexed Canonical Markdown Files on Disk**: `0`
 * **Header-to-Registry Version Mismatches**: `0`
-* **Total Recorded Tasks (`ACCEPTED` / Total)**: `37 / 37`
-* **Total Recorded Decisions (`DEC-*`)**: `35`
+* **Total Recorded Tasks (`ACCEPTED` / Total)**: `37 / 38`
+* **Total Recorded Decisions (`DEC-*`)**: `36`
 * **Unresolved Open Questions (`OQ-*`)**: `0`
 
 ## 2. Recorded Project & Governance State (`[RECORDED_IN_LEDGER]`)
@@ -21,10 +21,10 @@
 # Project Profile
 * **Document ID**: UESF-MGMT-001
 * **Canonical Path**: management/PROJECT_PROFILE.md
-* **Version**: 0.9.4
+* **Version**: 0.9.5
 * **Status**: Verified
 * **Owner**: CTO
-* **Last Updated**: 2026-11-23
+* **Last Updated**: 2026-12-08
 
 ## 1. Purpose
 Establish the authoritative identity, scope boundaries, canonical repository coordinates, and operational workspace topology of the Universal Engineering Skills Framework (UESF).
@@ -35,18 +35,18 @@ Applies to all milestones, tasks, and environments participating in UESF develop
 ## 3. Rules and Requirements
 1. **Project Identity**:
    * **Project Name**: Universal Engineering Skills Framework (UESF)
-   * **Current Version**: `0.9.4` (Milestone M9.4 — WSL / `npm 9.x` `npx` Compatibility & WSL Adapter Hardening)
-   * **Current Phase**: Milestones M1 (`v0.1.0`) through M9.4 (`v0.9.4`) Completed, Verified, and Accepted on `main` (`v1.0.0` reserved for future `A3` Human Stakeholder release gate)
+   * **Current Version**: `0.9.5` (Milestone M9.5 — Proportional Modularity Principle, Project-Adaptive `--readme` Mode & Canonical Living Architecture Blueprint)
+   * **Current Phase**: Milestones M1 (`v0.1.0`) through M9.4 (`v0.9.4`) Completed, Verified, and Accepted on `main`; Milestone M9.5 (`v0.9.5`, `TASK-037`) Verified and Staged on `feat/TASK-037-modularity-readme-architecture` awaiting Human Stakeholder merge sign-off (`v1.0.0` reserved for future `A3` Human Stakeholder release gate)
    * **Canonical Local Repository Path**: `c:/Users/user/Project/uesf`
    * **Canonical Remote Git Repository**: `https://github.com/m-ebrahimzadeh/uesf` (`DEC-012`)
    * **Founding CTO & Chief Architect**: Activated (`CTO` Role, Autonomy Level `A2` for routine governance / `A3` for human-gated decisions)
-2. **Delivered Architecture (`v0.9.4` — All 6 Layers + 9 Roles + 3 Workflows + Native Multi-Agent CLI)**:
-   * **Layer 1 — Core Operating Model (`core/`)**: Operating model (`0.4.0` with `Fast-Path` vs. `Standard-Contract` execution tracks and `DSC-006` Single-Sentence Closing Action Prompt), 6-layer architecture with Template Target-Layer Rule (`0.3.1`), and capability taxonomy (`0.1.0`).
-   * **Layer 2 — Universal Policies (`policies/`)**: Autonomy (`0.2.0` with hard `A0` discovery lock), governance, security, Git, verification, knowledge governance, and source-of-truth policy (`0.3.0`).
-   * **Layer 3 — Interaction Protocols (`protocols/`)**: Feature discovery (`protocols/FEATURE_DISCOVERY_PROTOCOL.md`), task contracts (`0.3.0` with 4 mandatory `Fast-Path` eligibility gates and `IN_PROGRESS -> BLOCKED` Track Promotion), handoffs (`0.4.0` with file-backed `<ctrlDir>/handoffs/` spool and `DSC-006` closing-action alignment), peer collaboration, task acceptance, knowledge synchronization, evidence submission, and escalation protocols.
-   * **Layer 4 — Universal Agent Role Skills (`roles/`)**: Nine canonical engineering role skills (`Discovery`, `CTO` and `Developer` at `0.4.0`, `Architect`, `QA`, `DevOps`, `Security`, `SRE`, `Documentation`).
-   * **Layer 5 — Platform Adapters & CLI Distribution (`adapters/`, `bin/uesf.mjs`, `dist/`)**: Runtime bindings for Antigravity/VS Code (`antigravity-vscode`), Gemini Strategic Workspace (`gemini-strategic-workspace`), and portable CLI/MCP hosts (`generic-cli-mcp`), installing native per-agent `skills/` directories (plus flat `/` menu workflow triggers in Cline per `DEC-029`) tracked in `~/.uesf/install-state.json`, with `.gitignore`-aware snapshot discovery (`DEC-032`), uniform `DSC-006` `coreInvariantsBlock` propagation (`DEC-033`), non-destructive brownfield onboarding & downstream snapshot reliability (`DEC-034`), and WSL / `npm 9.x` `npx` compatibility & WSL-aware adapter detection (`DEC-035`).
-   * **Layer 6 — Project-Specific Extensions (`extensions/`)**: Extension isolation standard (`extensions/README.md`), template (`templates/PROJECT_EXTENSION_TEMPLATE.md`), and reference web-service blueprint (`extensions/example-web-service/EXTENSION.md`).
+2. **Delivered Architecture (`v0.9.5` — All 6 Layers + 9 Roles + 3 Workflows + Native Multi-Agent CLI)**:
+   * **Layer 1 — Core Operating Model (`core/`)**: Operating model (`0.5.0` with `Fast-Path` vs. `Standard-Contract` execution tracks, `DSC-006` Single-Sentence Closing Action Prompt, and Rule `7.` Proportional Modularity & Extractability), 6-layer architecture with Template Target-Layer Rule, Domain 2 `docs/ARCHITECTURE.md` living blueprint & Mermaid topology (`0.4.0`), and capability taxonomy (`0.1.0`).
+   * **Layer 2 — Universal Policies (`policies/`)**: Autonomy (`0.2.0` with hard `A0` discovery lock), governance, security, Git, verification, knowledge governance, and source-of-truth policy (`0.4.0` with 4-artifact Domain 2/Domain 3 non-overlap boundary).
+   * **Layer 3 — Interaction Protocols (`protocols/`)**: Feature discovery (`protocols/FEATURE_DISCOVERY_PROTOCOL.md`), task contracts (`0.4.0` with 4 mandatory `Fast-Path` eligibility gates, `IN_PROGRESS -> BLOCKED` Track Promotion, and `Standard-Contract` module-boundary/`docs/ARCHITECTURE.md` sync scope), handoffs (`0.4.0` with file-backed `<ctrlDir>/handoffs/` spool and `DSC-006` closing-action alignment), peer collaboration, task acceptance (`0.2.0` with boundary & `ARCH-001` sync precondition), knowledge synchronization, evidence submission, and escalation protocols.
+   * **Layer 4 — Universal Agent Role Skills (`roles/`)**: Nine canonical engineering role skills (`Discovery` at `0.7.0`, `CTO` and `Developer` at `0.5.0`, `Architect` and `QA` at `0.4.0`, `DevOps`, `Security`, `SRE`, and `Documentation` at `0.3.0` with project-adaptive `--readme` mode).
+   * **Layer 5 — Platform Adapters & CLI Distribution (`adapters/`, `bin/uesf.mjs`, `dist/`)**: Runtime bindings for Antigravity/VS Code (`antigravity-vscode`), Gemini Strategic Workspace (`gemini-strategic-workspace`), and portable CLI/MCP hosts (`generic-cli-mcp`), installing native per-agent `skills/` directories (plus flat `/` menu workflow triggers in Cline per `DEC-029`) tracked in `~/.uesf/install-state.json`, with `.gitignore`-aware snapshot discovery (`DEC-032`), uniform `DSC-006` & `DEC-036` `coreInvariantsBlock` propagation, non-destructive brownfield onboarding with `ARCH-001` indexing / `TASK-002` architecture seeding (`DEC-034`, `DEC-036`), and WSL / `npm 9.x` `npx` compatibility & WSL-aware adapter detection (`DEC-035`).
+   * **Layer 6 — Project-Specific Extensions (`extensions/`)**: Extension isolation standard (`extensions/README.md`), template (`templates/PROJECT_EXTENSION_TEMPLATE.md` `0.8.0` with delta-only `ARCH-001` pointer), and reference web-service blueprint (`extensions/example-web-service/EXTENSION.md`).
 3. **Dual-Environment Operating Topology**:
    * **Strategic Workspace (`adapters/gemini-strategic-workspace/ADAPTER.md`)**: Gemini 4 Argon with connected Shared Workspace (`UNIVERSAL ENGINEERING SKILLS` Gemini Notebook & Google Workspace).
    * **Engineering Workspace (`adapters/antigravity-vscode/ADAPTER.md`)**: Antigravity inside VS Code (Gemini 4 Hydrogen primary coding agent; Gemini 4 Argon Orchestrator / Gemini 3.8 Flash optional).
@@ -67,10 +67,10 @@ Applies to all milestones, tasks, and environments participating in UESF develop
 # Active Tasks Registry
 * **Document ID**: UESF-MGMT-002
 * **Canonical Path**: management/ACTIVE_TASKS.md
-* **Version**: 0.9.4
+* **Version**: 0.9.5
 * **Status**: Verified
 * **Owner**: CTO
-* **Last Updated**: 2026-11-23
+* **Last Updated**: 2026-12-08
 
 ## 1. Purpose
 Track all active, pending, and completed UESF tasks with unique identifiers, assigned roles, autonomy levels, states, and verification evidence links.
@@ -122,9 +122,10 @@ Covers all tasks across UESF development phases (`protocols/TASK_CONTRACT_PROTOC
 | `TASK-034` | Implement Uniform Single-Sentence Next-Step Action Prompt Across All 12 UESF Skills (`DSC-006`) | Developer | CTO | Engineering Workspace | `A1` | `ACCEPTED` | `EV-TASK-034-01` (`management/handoffs/HO-TASK-034-02.md`, commit `ffe2f8f`, merged to `main` and tagged `v0.9.2` per `DEC-033`). |
 | `TASK-035` | Implement Non-Destructive, Maturity-Adaptive Existing-Repository Onboarding & Downstream Snapshot Reliability (`DSC-007`) | Developer | CTO | Engineering Workspace | `A1` | `ACCEPTED` | `EV-TASK-035-01` (`management/handoffs/HO-TASK-035-02.md`, commit `9bbfecf`, merged to `main` and tagged `v0.9.3` per `DEC-034`). |
 | `TASK-036` | Fix WSL / `npm 9.x` `npx` Compatibility & Harden WSL Adapter Detection and Zero-Target Feedback (`DSC-008`) | Developer | CTO | Engineering Workspace | `A1` | `ACCEPTED` | `EV-TASK-036-01` (`management/handoffs/HO-TASK-036-02.md`, commit `74ef853`, merged to `main` and tagged `v0.9.4` per `DEC-035`). |
+| `TASK-037` | Integrate Proportional Modularity Principle, `/uesf-documentation --readme` Mode & Canonical Living Architecture Blueprint (`docs/ARCHITECTURE.md`) (`DSC-009`) | Developer / Architect / Documentation | QA / CTO | Engineering Workspace | `A1` | `IN_REVIEW` | Branch `feat/TASK-037-modularity-readme-architecture` staged for independent QA verification & Human Stakeholder merge review (`HO-TASK-037-02` / `EV-TASK-037-01`, `DEC-036`). |
 
 ## 5. Active Outbound Task Contract Queue
-* Milestones M1 (`v0.1.0`) through M9.4 (`v0.9.4`, `TASK-000`–`TASK-036`) are **COMPLETED, VERIFIED, AND ACCEPTED** on `main` (tagged `v0.9.4`).
+* Milestones M1 (`v0.1.0`) through M9.4 (`v0.9.4`, `TASK-000`–`TASK-036`) are **COMPLETED, VERIFIED, AND ACCEPTED** on `main` (tagged `v0.9.4`); Milestone M9.5 (`v0.9.5`, `TASK-037`) is staged on `feat/TASK-037-modularity-readme-architecture` awaiting review before merging to `main` and updating host agent skills.
 * All 12 UESF skills (`/uesf-discovery`, `/uesf-cto`, `/uesf-architect`, `/uesf-developer`, `/uesf-qa`, `/uesf-devops`, `/uesf-security`, `/uesf-sre`, `/uesf-documentation`, `/uesf-init`, `/uesf-handoff`, `/uesf-status`) are compiled in `dist/` and managed across native agent `skills/` directories (plus flat `~/Documents/Cline/Workflows/uesf-<name>.md` `/` menu workflow triggers in Cline) via `bin/uesf.mjs` and `~/.uesf/install-state.json`.
 * Operational handoffs across sessions and environments exchange paired odd/even Markdown files inside the gitignored flat `<ctrlDir>/handoffs/` spool (`management/handoffs/` in UESF, `.uesf/handoffs/` in downstream projects) per `protocols/HANDOFF_PROTOCOL.md` (`0.4.0`) and `DEC-031`/`DEC-033`.
 * Any future feature proposal or architectural enhancement enters through Track 1 Iterative Discovery (`protocols/FEATURE_DISCOVERY_PROTOCOL.md`, `roles/discovery/SKILL.md`) locked at `A0` until explicit human confirmation.
@@ -137,10 +138,10 @@ Covers all tasks across UESF development phases (`protocols/TASK_CONTRACT_PROTOC
 # Architectural & Governance Decision Log
 * **Document ID**: UESF-MGMT-003
 * **Canonical Path**: management/DECISION_LOG.md
-* **Version**: 0.9.4
+* **Version**: 0.9.5
 * **Status**: Verified
 * **Owner**: CTO
-* **Last Updated**: 2026-11-23
+* **Last Updated**: 2026-12-08
 
 ## 1. Purpose
 Maintain an immutable, auditable ledger of all confirmed stakeholder constraints, CTO architectural and governance decisions, adjudicated Knowledge Discovery Proposals (`KDP-*`), and resolved open questions.
@@ -186,6 +187,7 @@ Governs all structural, policy, protocol, role, adapter, and project extension d
 | `DEC-033` | Uniform Single-Sentence Closing Action Prompt Across All 12 UESF Skills & Patch Release `v0.9.2` (`DSC-006` / `TASK-034`) | Accept `TASK-034` (`EV-TASK-034-01` / `HO-TASK-034-02`, commit `ffe2f8f`) and release `v0.9.2`: add platform- and syntax-neutral Rule `6.` in `core/UNIVERSAL_AGENT_OPERATING_MODEL.md` (`0.4.0`) requiring every UESF skill or workflow response to conclude with one concise, actionable closing sentence (`**Next:** ...`) recommending the single best ready-to-use invocation command on completion/handoff or the exact in-chat reply/approval/unblock action when paused at `A0`/`A3`/`BLOCKED`; propagate matching Invariant `6.` via `coreInvariantsBlock` in `bin/uesf.mjs` (`0.9.2`) across all 12 compiled bundles; normalize legacy `/uesf:` command syntax and harmonize `protocols/HANDOFF_PROTOCOL.md` (`0.4.0`), `workflows/HANDOFF_WORKFLOW.md` (`0.10.0`), `workflows/STATUS_WORKFLOW.md` (`0.8.0`), and `workflows/INIT_WORKFLOW.md` (`0.9.0`) (preserving the 5-line Summary Card `Next Command` line without duplication and `/uesf-init` Stage 3's 3-command newcomer welcome card exception). | Approved | CTO (`A2`) / Human Stakeholder (`DSC-006`) | 2026-11-22 |
 | `DEC-034` | Non-Destructive Existing-Repository Onboarding, Downstream Snapshot Reliability & Patch Release `v0.9.3` (`DSC-007` / `TASK-035`) | Accept `TASK-035` (`EV-TASK-035-01` / `HO-TASK-035-02`, commit `9bbfecf`) and release `v0.9.3`: keep UESF Core `runSyncSnapshot()` strict while making downstream `.uesf/` snapshot audits skip `* **Version**:` checks on non-`.uesf/` files and omit `extraOnDisk` from `driftAlerts` (reporting the count in Section 1), and replace the hardcoded `'2026-11-17'` fallback date with current UTC date in `bin/uesf.mjs` (`0.9.3`); make `runInitProject()` non-destructive by writing `.uesf/.gitignore` (`handoffs/`) instead of mutating root `.gitignore`, preserving existing non-UESF `.git/hooks/pre-commit` and custom `core.hooksPath` (`PROJECT_HOOK_SKIPPED_*`), and scaffolding missing starter ledgers; guard `scripts/hooks/pre-commit` for multi-branch and missing-`node` safety; upgrade `workflows/INIT_WORKFLOW.md` (`0.10.0`) with `A0` non-destructive re-audit options, Bounded Shallow Discovery Pass, 5-section proposal, exact 1-line ledger schemas, and single wiring instructions; add delta-only Rule `5.` and `/uesf-status` normalization to `templates/PROJECT_EXTENSION_TEMPLATE.md` (`0.7.0`); and remove redundant `initWiringBlock` injection from `runBuildDist()`. | Approved | CTO (`A2`) / Human Stakeholder (`DSC-007`) | 2026-11-23 |
 | `DEC-035` | WSL / `npm 9.x` `npx` Compatibility, WSL Adapter Detection Hardening & Patch Release `v0.9.4` (`DSC-008` / `TASK-036`) | Accept `TASK-036` (`EV-TASK-036-01` / `HO-TASK-036-02`, commit `74ef853`) and release `v0.9.4`: rename `"build"` to `"build-dist"` in `package.json` `scripts` (removing all `pacote` Git-prepare trigger keys so `npx github:m-ebrahimzadeh/uesf <cmd>` succeeds on Ubuntu/WSL `npm 9.x` and skips unnecessary `npm install --force` passes on `npm 10+`); expand `listInstalledVsCodeExtNames()` in `bin/uesf.mjs` (`0.9.4`) to probe `.vscode-server/extensions`, `.vscode-server-insiders/extensions`, and `.antigravity-server/extensions`; add `~/.gemini/antigravity-cli` detection to the `antigravity` adapter in `getAgentAdapters()`; replace silent `0`-target exits in `runInstallOrUpdate()`, `runCheck()`, and `runDoctor()` with explicit `WARN_NO_TARGETS_DETECTED` (plus `INFO_WSL_HOME_ISOLATION` when `WSL_DISTRO_NAME` is set, skipping empty `install-state.json`), `CHECK_NO_TARGETS_DETECTED`, and `DOCTOR_STATUS=NO_TARGETS_DETECTED` outputs while staying strictly scoped to `os.homedir()`; and add `CLI_PACOTE_PREPARE_TRIGGER` regression enforcement to `management/validation/audit.ps1`. | Approved | CTO (`A2`) / Human Stakeholder (`DSC-008`) | 2026-11-23 |
+| `DEC-036` | Proportional Modularity Principle, Project-Adaptive `/uesf-documentation --readme` Mode & Canonical Living Architecture Blueprint (`docs/ARCHITECTURE.md`) for Milestone M9.5 (`v0.9.5`, `DSC-009` / `TASK-037`) | Approve `DSC-009` (`A1`–`A4` confirmed on `2026-12-08`) at `59` canonical documents (`0` new layers/roles/files): (1) codify Rule `7.` (**Proportional Modularity & Extractability** — decoupling pure core/domain logic from delivery/host entrypoints and ambient globals without speculative `DEC-030` indirection) in `core/UNIVERSAL_AGENT_OPERATING_MODEL.md` (`0.5.0`), Invariant `7.` in `coreInvariantsBlock` (`bin/uesf.mjs` `0.9.5`), `roles/{discovery,cto,architect,developer,qa}/SKILL.md`, and `Standard-Contract` boundary scope (`protocols/TASK_CONTRACT_PROTOCOL.md` `0.4.0`, `templates/TASK_CONTRACT_TEMPLATE.md` `0.3.0`, `protocols/TASK_ACCEPTANCE_PROTOCOL.md` `0.2.0`); (2) upgrade `roles/documentation/SKILL.md` (`0.3.0`, bundle autonomy `A1/A2`) with explicit `--readme [optional-target]` project-archetype adaptation, visual hierarchy/Mermaid guidance, downstream `Fast-Path` execution on `docs/TASK-XXX-readme`, and hard anti-fabrication guardrails; and (3) establish `docs/ARCHITECTURE.md` (`ARCH-001` in `.uesf/KNOWLEDGE_MAP.md`, adopting existing brownfield architecture paths in place and enriching `core/FRAMEWORK_ARCHITECTURE.md` `0.4.0` for UESF Core) with the 4-artifact Domain 2/Domain 3 non-overlap boundary (`policies/SOURCE_OF_TRUTH_POLICY.md` `0.4.0`, `templates/PROJECT_EXTENSION_TEMPLATE.md` `0.8.0`), 7-aspect living architecture stewardship owned by `Architect` (`roles/architect/SKILL.md` `0.4.0`), selective on-demand lookup (`workflows/STATUS_WORKFLOW.md` `0.9.0`), and non-destructive `.uesf/`-only `/uesf-init` (`workflows/INIT_WORKFLOW.md` `0.11.0` & `runInitProject()`) indexing existing architecture docs or seeding `TASK-002` (`PROPOSED`) when absent. | Confirmed | Human Stakeholder (`DSC-009`) / CTO (`A2`) | 2026-12-08 |
 
 ## 4. Open Questions & Pending Human Decisions (`A3` / Clarification Items)
 | Question ID | Topic | Resolution Summary | Status |
@@ -204,10 +206,10 @@ Governs all structural, policy, protocol, role, adapter, and project extension d
 # Master Knowledge Map & Source-of-Truth Registry
 * **Document ID**: UESF-MGMT-004
 * **Canonical Path**: management/KNOWLEDGE_MAP.md
-* **Version**: 0.9.4
+* **Version**: 0.9.5
 * **Status**: Verified
 * **Owner**: CTO
-* **Last Updated**: 2026-11-23
+* **Last Updated**: 2026-12-08
 
 ## 1. Purpose
 Maintain the single authoritative registry mapping every canonical UESF specification document to its unique Document ID, canonical repository path, architectural layer, owner role, version, and verification status.
@@ -219,12 +221,12 @@ Covers all 59 canonical Markdown documents across the UESF repository (`policies
 1. **Single Canonical Home**: The Git repository (`c:/Users/user/Project/uesf` synced with `https://github.com/m-ebrahimzadeh/uesf`) is the canonical source of truth for all registered specifications.
 2. **1-to-1 Inventory Parity**: Every canonical `.md` specification file in the repository MUST have an exact corresponding row in Section 4 of this registry.
 
-## 4. Master Source-of-Truth Matrix (`v0.9.4` — 59 Canonical Documents)
+## 4. Master Source-of-Truth Matrix (`v0.9.5` — 59 Canonical Documents)
 | Doc ID | Canonical Repository Path | Layer / Category | Owner Role | Version | Lifecycle Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `UESF-CORE-001` | `README.md` | Core Index | CTO | `0.9.4` | Verified |
-| `UESF-CORE-002` | `core/UNIVERSAL_AGENT_OPERATING_MODEL.md` | Layer 1: Core | CTO | `0.4.0` | Verified |
-| `UESF-CORE-003` | `core/FRAMEWORK_ARCHITECTURE.md` | Layer 1: Core | CTO | `0.3.1` | Verified |
+| `UESF-CORE-001` | `README.md` | Core Index | CTO | `0.9.5` | Verified |
+| `UESF-CORE-002` | `core/UNIVERSAL_AGENT_OPERATING_MODEL.md` | Layer 1: Core | CTO | `0.5.0` | Verified |
+| `UESF-CORE-003` | `core/FRAMEWORK_ARCHITECTURE.md` | Layer 1: Core | CTO | `0.4.0` | Verified |
 | `UESF-CORE-004` | `core/CAPABILITY_MODEL.md` | Layer 1: Core | CTO | `0.1.0` | Verified |
 | `UESF-POL-001` | `policies/AUTONOMY_POLICY.md` | Layer 2: Policy | CTO | `0.2.0` | Verified |
 | `UESF-POL-002` | `policies/GOVERNANCE_POLICY.md` | Layer 2: Policy | CTO | `0.1.0` | Verified |
@@ -232,48 +234,48 @@ Covers all 59 canonical Markdown documents across the UESF repository (`policies
 | `UESF-POL-004` | `policies/GIT_POLICY.md` | Layer 2: Policy | CTO | `0.1.0` | Verified |
 | `UESF-POL-005` | `policies/VERIFICATION_POLICY.md` | Layer 2: Policy | CTO | `0.1.0` | Verified |
 | `UESF-POL-006` | `policies/KNOWLEDGE_GOVERNANCE_POLICY.md` | Layer 2: Policy | CTO | `0.1.0` | Verified |
-| `UESF-POL-007` | `policies/SOURCE_OF_TRUTH_POLICY.md` | Layer 2: Policy | CTO | `0.3.0` | Verified |
-| `UESF-PROT-001` | `protocols/TASK_CONTRACT_PROTOCOL.md` | Layer 3: Protocol | CTO | `0.3.0` | Verified |
+| `UESF-POL-007` | `policies/SOURCE_OF_TRUTH_POLICY.md` | Layer 2: Policy | CTO | `0.4.0` | Verified |
+| `UESF-PROT-001` | `protocols/TASK_CONTRACT_PROTOCOL.md` | Layer 3: Protocol | CTO | `0.4.0` | Verified |
 | `UESF-PROT-002` | `protocols/HANDOFF_PROTOCOL.md` | Layer 3: Protocol | CTO | `0.4.0` | Verified |
 | `UESF-PROT-003` | `protocols/AGENT_COLLABORATION.md` | Layer 3: Protocol | CTO | `0.1.0` | Verified |
-| `UESF-PROT-004` | `protocols/TASK_ACCEPTANCE_PROTOCOL.md` | Layer 3: Protocol | CTO | `0.1.0` | Verified |
+| `UESF-PROT-004` | `protocols/TASK_ACCEPTANCE_PROTOCOL.md` | Layer 3: Protocol | CTO | `0.2.0` | Verified |
 | `UESF-PROT-005` | `protocols/KNOWLEDGE_SYNCHRONIZATION.md` | Layer 3: Protocol | CTO | `0.2.0` | Verified |
 | `UESF-PROT-006` | `protocols/EVIDENCE_SUBMISSION_PROTOCOL.md` | Layer 3: Protocol | CTO | `0.1.0` | Verified |
 | `UESF-PROT-007` | `protocols/ESCALATION_PROTOCOL.md` | Layer 3: Protocol | CTO | `0.1.0` | Verified |
 | `UESF-PROT-008` | `protocols/FEATURE_DISCOVERY_PROTOCOL.md` | Layer 3: Protocol | CTO | `0.5.0` | Verified |
-| `UESF-WKFL-001` | `workflows/INIT_WORKFLOW.md` | Lifecycle Workflow | Architect | `0.10.0` | Verified |
+| `UESF-WKFL-001` | `workflows/INIT_WORKFLOW.md` | Lifecycle Workflow | Architect | `0.11.0` | Verified |
 | `UESF-WKFL-002` | `workflows/HANDOFF_WORKFLOW.md` | Lifecycle Workflow | Architect | `0.10.0` | Verified |
-| `UESF-WKFL-003` | `workflows/STATUS_WORKFLOW.md` | Lifecycle Workflow | CTO | `0.8.0` | Verified |
+| `UESF-WKFL-003` | `workflows/STATUS_WORKFLOW.md` | Lifecycle Workflow | CTO | `0.9.0` | Verified |
 | `UESF-TMPL-001` | `templates/ROLE_SKILL_TEMPLATE.md` | Templates (L4) | CTO | `0.2.1` | Verified |
-| `UESF-TMPL-002` | `templates/TASK_CONTRACT_TEMPLATE.md` | Templates (L3) | CTO | `0.2.1` | Verified |
+| `UESF-TMPL-002` | `templates/TASK_CONTRACT_TEMPLATE.md` | Templates (L3) | CTO | `0.3.0` | Verified |
 | `UESF-TMPL-003` | `templates/HANDOFF_PACKAGE_TEMPLATE.md` | Templates (L3) | CTO | `0.2.1` | Verified |
 | `UESF-TMPL-004` | `templates/EVIDENCE_PACKAGE_TEMPLATE.md` | Templates (L3) | CTO | `0.2.1` | Verified |
 | `UESF-TMPL-005` | `templates/KDP_TEMPLATE.md` | Templates (L3) | CTO | `0.2.1` | Verified |
 | `UESF-TMPL-006` | `templates/ESCALATION_RECORD_TEMPLATE.md` | Templates (L3) | CTO | `0.2.1` | Verified |
 | `UESF-TMPL-007` | `templates/PLATFORM_ADAPTER_TEMPLATE.md` | Templates (L5) | Architect | `0.4.0` | Verified |
-| `UESF-TMPL-008` | `templates/PROJECT_EXTENSION_TEMPLATE.md` | Templates (L6) | Architect | `0.7.0` | Verified |
+| `UESF-TMPL-008` | `templates/PROJECT_EXTENSION_TEMPLATE.md` | Templates (L6) | Architect | `0.8.0` | Verified |
 | `UESF-TMPL-009` | `templates/FEATURE_DISCOVERY_BRIEF_TEMPLATE.md` | Templates (L3) | Architect | `0.5.0` | Verified |
-| `UESF-ROLE-001` | `roles/cto/SKILL.md` | Layer 4: Role Skill | CTO | `0.4.0` | Verified |
-| `UESF-ROLE-002` | `roles/architect/SKILL.md` | Layer 4: Role Skill | CTO | `0.3.0` | Verified |
-| `UESF-ROLE-003` | `roles/developer/SKILL.md` | Layer 4: Role Skill | CTO | `0.4.0` | Verified |
-| `UESF-ROLE-004` | `roles/qa/SKILL.md` | Layer 4: Role Skill | CTO | `0.3.0` | Verified |
+| `UESF-ROLE-001` | `roles/cto/SKILL.md` | Layer 4: Role Skill | CTO | `0.5.0` | Verified |
+| `UESF-ROLE-002` | `roles/architect/SKILL.md` | Layer 4: Role Skill | CTO | `0.4.0` | Verified |
+| `UESF-ROLE-003` | `roles/developer/SKILL.md` | Layer 4: Role Skill | CTO | `0.5.0` | Verified |
+| `UESF-ROLE-004` | `roles/qa/SKILL.md` | Layer 4: Role Skill | CTO | `0.4.0` | Verified |
 | `UESF-ROLE-005` | `roles/devops/SKILL.md` | Layer 4: Role Skill | CTO | `0.3.0` | Verified |
 | `UESF-ROLE-006` | `roles/security/SKILL.md` | Layer 4: Role Skill | CTO | `0.3.0` | Verified |
 | `UESF-ROLE-007` | `roles/sre/SKILL.md` | Layer 4: Role Skill | CTO | `0.3.0` | Verified |
-| `UESF-ROLE-008` | `roles/documentation/SKILL.md` | Layer 4: Role Skill | CTO | `0.2.0` | Verified |
-| `UESF-ROLE-009` | `roles/discovery/SKILL.md` | Layer 4: Role Skill | CTO | `0.6.0` | Verified |
+| `UESF-ROLE-008` | `roles/documentation/SKILL.md` | Layer 4: Role Skill | CTO | `0.3.0` | Verified |
+| `UESF-ROLE-009` | `roles/discovery/SKILL.md` | Layer 4: Role Skill | CTO | `0.7.0` | Verified |
 | `UESF-ADPT-001` | `adapters/README.md` | Layer 5: Adapter | Architect | `0.5.0` | Verified |
 | `UESF-ADPT-002` | `adapters/antigravity-vscode/ADAPTER.md` | Layer 5: Adapter | DevOps | `0.5.0` | Verified |
 | `UESF-ADPT-003` | `adapters/gemini-strategic-workspace/ADAPTER.md` | Layer 5: Adapter | Architect | `0.5.0` | Verified |
 | `UESF-ADPT-004` | `adapters/generic-cli-mcp/ADAPTER.md` | Layer 5: Adapter | Architect | `0.5.0` | Verified |
 | `UESF-EXT-001` | `extensions/README.md` | Layer 6: Extension | Architect | `0.6.0` | Verified |
 | `UESF-EXT-002` | `extensions/example-web-service/EXTENSION.md` | Layer 6: Extension | Architect | `0.6.0` | Verified |
-| `UESF-MGMT-001` | `management/PROJECT_PROFILE.md` | Management | CTO | `0.9.4` | Verified |
-| `UESF-MGMT-002` | `management/ACTIVE_TASKS.md` | Management | CTO | `0.9.4` | Verified |
-| `UESF-MGMT-003` | `management/DECISION_LOG.md` | Management | CTO | `0.9.4` | Verified |
-| `UESF-MGMT-004` | `management/KNOWLEDGE_MAP.md` | Management | CTO | `0.9.4` | Verified |
-| `UESF-MGMT-005` | `management/RELEASE_HISTORY.md` | Management | CTO | `0.9.4` | Verified |
-| `UESF-MGMT-006` | `management/IMPLEMENTATION_ROADMAP.md` | Management | CTO | `0.9.4` | Verified |
+| `UESF-MGMT-001` | `management/PROJECT_PROFILE.md` | Management | CTO | `0.9.5` | Verified |
+| `UESF-MGMT-002` | `management/ACTIVE_TASKS.md` | Management | CTO | `0.9.5` | Verified |
+| `UESF-MGMT-003` | `management/DECISION_LOG.md` | Management | CTO | `0.9.5` | Verified |
+| `UESF-MGMT-004` | `management/KNOWLEDGE_MAP.md` | Management | CTO | `0.9.5` | Verified |
+| `UESF-MGMT-005` | `management/RELEASE_HISTORY.md` | Management | CTO | `0.9.5` | Verified |
+| `UESF-MGMT-006` | `management/IMPLEMENTATION_ROADMAP.md` | Management | CTO | `0.9.5` | Verified |
 | `UESF-VAL-001` | `management/validation/VALIDATION_REPORT_001.md` | Validation Evidence | CTO | `0.1.1` | Verified |
 | `UESF-VAL-002` | `management/validation/VALIDATION_REPORT_002.md` | Validation Evidence | CTO | `0.2.1` | Verified |
 | `UESF-VAL-003` | `management/validation/VALIDATION_REPORT_003.md` | Validation Evidence | CTO | `0.3.0` | Verified |
@@ -292,4 +294,4 @@ Covers all 59 canonical Markdown documents across the UESF repository (`policies
 
 ## 3. Automated Discrepancy & Drift Audit (`[DRIFT_CHECK]`)
 * **Drift Audit Verdict**: `CLEAN (0 discrepancies between canonical ledgers and on-disk specification tree)`
-* **Cloud / Remote Session Note**: When reading this file remotely without local `CAP-FS`/`CAP-GIT`, treat Section 1 as verified at the time of the commit that produced `Source-Ledger-SHA256: 1c4511d72e16`, treat Section 2 as `[REPORTED — Remote Ledger]`, and treat any uncommitted local working-tree edits as `[UNKNOWN — Local FS Unavailable]`.
+* **Cloud / Remote Session Note**: When reading this file remotely without local `CAP-FS`/`CAP-GIT`, treat Section 1 as verified at the time of the commit that produced `Source-Ledger-SHA256: c1b1166302e4`, treat Section 2 as `[REPORTED — Remote Ledger]`, and treat any uncommitted local working-tree edits as `[UNKNOWN — Local FS Unavailable]`.

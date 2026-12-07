@@ -1,10 +1,10 @@
 # Universal Agent Operating Model
 * **Document ID**: UESF-CORE-002
 * **Canonical Path**: core/UNIVERSAL_AGENT_OPERATING_MODEL.md
-* **Version**: 0.4.0
+* **Version**: 0.5.0
 * **Status**: Verified
 * **Owner**: CTO
-* **Last Updated**: 2026-11-22
+* **Last Updated**: 2026-12-08
 
 ## 1. Purpose
 Define the foundational operational lifecycle, role model, accountability structure, and epistemic standards for all AI agents operating within the Universal Engineering Skills Framework (UESF).
@@ -40,6 +40,9 @@ Applies to all nine universal UESF agent roles (`Discovery`, `CTO`, `Architect`,
 6. **Single-Sentence Closing Action Prompt (`DSC-006`)**:
    * Every UESF skill or workflow response concludes with one concise, actionable sentence indicating the single recommended next step—using the runtime's canonical invocation command (populated with verified/known task, discovery, or handoff identifiers without fabricating unknown IDs) on completion or handoff, or stating the exact in-chat reply, confirmation, or unblock action required when paused at an `A0`/`A3` gate or `BLOCKED` state.
    * Responses MUST avoid multi-option closing menus or verbose explanations; structured handoff cards whose final field already names the next command satisfy this rule without duplication, and post-initialization newcomer onboarding cards may present starter command choices as an explicit exception.
+7. **Proportional Modularity & Extractability (`DEC-036`)**:
+   * Agents MUST never assume a repository will permanently remain a standalone application. Planning, architecture, and implementation MUST maintain clear module boundaries, narrow public interfaces, separation of concerns, and unidirectional dependencies—decoupling core domain logic from host or delivery entrypoints (CLI argument parsing, HTTP/UI transport, storage drivers, and ambient runtime/environment globals) so components can evolve, be tested, be replaced, or be integrated into other projects without systemic ripple effects.
+   * **Design for Extractability, Not Premature Extraction**: Modularity MUST be applied proportionally to the project's actual scale and maturity—enforcing low-cost structural seam hygiene while strictly avoiding speculative wrapper layers, single-implementation abstract interfaces, generic plugin registries, or premature multi-package splits prior to a concrete consumer or requirement (`DEC-030`).
 
 ## 4. Responsibilities
 * **CTO**: Enforces role boundaries, assigns cross-functional milestones, and arbitrates role overlaps.

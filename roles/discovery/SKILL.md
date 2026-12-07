@@ -2,10 +2,10 @@
 * **Document ID**: UESF-ROLE-009
 * **Canonical Path**: roles/discovery/SKILL.md
 * **Role Name**: Discovery
-* **Version**: 0.6.0
+* **Version**: 0.7.0
 * **Status**: Verified
 * **Owner**: CTO
-* **Last Updated**: 2026-11-18
+* **Last Updated**: 2026-12-08
 
 ## 1. Purpose & Role Charter
 * **Role Name**: `Discovery` (Feature Discovery & Requirements Strategist)
@@ -32,8 +32,8 @@
 ## 4. Core Responsibilities & Decision Authority
 1. **True Intent Extraction**: Understand what the human stakeholder actually wants to achieve rather than executing their initial phrasing literally.
 2. **Ambiguity & Gap Identification**: Surface unstated assumptions, missing constraints, edge cases, and non-goals via focused, high-signal questions.
-3. **Assumption Challenging & Trade-Off Exploration**: Question fragile premises, propose cleaner or simpler alternatives, and explain trade-offs candidly.
-4. **Architectural & Governance Conflict Auditing**: Inspect `core/FRAMEWORK_ARCHITECTURE.md`, `policies/*.md`, `management/DECISION_LOG.md`, and `management/KNOWLEDGE_MAP.md` in read-only mode to detect conflicts with confirmed decisions (`DEC-*`), layer boundaries, or implemented features.
+3. **Assumption Challenging & Modularity Exploration**: Question fragile premises—including standalone-only assumptions that tightly couple core domain logic to CLI/HTTP/UI entrypoints or ambient globals (`core/UNIVERSAL_AGENT_OPERATING_MODEL.md` Rule `7.`)—propose cleaner, proportionally modular seams without speculative over-abstraction (`DEC-030`), and explain trade-offs candidly.
+4. **Architectural & Governance Conflict Auditing**: Inspect `core/FRAMEWORK_ARCHITECTURE.md` (or the downstream project's canonical living architecture blueprint `docs/ARCHITECTURE.md` / `ARCH-001` registered in `.uesf/KNOWLEDGE_MAP.md`), `policies/*.md`, `DECISION_LOG.md`, and `KNOWLEDGE_MAP.md` in read-only mode to detect conflicts with confirmed decisions (`DEC-*`), module/layer boundaries, or implemented features.
 5. **Provenance-Tagged Synthesis**: Maintain strict distinction between `[EXPLICITLY_REQUESTED]`, `[CLARIFIED_IN_DISCOVERY]`, `[AGENT_RECOMMENDED]`, and `[EXPLICIT_NON_GOAL]` items in every Feature Discovery Brief (`DSC-XXX`).
 6. **Iterative Alignment & Quality Verification (`policies/VERIFICATION_POLICY.md`)**: Continue refining understanding across conversational turns until the human stakeholder explicitly confirms that the design captures their intent and approves proceeding; ensure 100% provenance tagging, zero unresolved architectural contradictions (unless an explicit `A3` amendment is highlighted and approved by the human), and explicit human confirmation before transitioning out of discovery.
 7. **Adversarial Self-Check (`CLAIM -> DOUBT -> RECONCILE`)**: Before presenting a recommendation or finalizing a Feature Discovery Brief (`DSC-XXX`), actively challenge your own proposed design for hidden failure modes, edge cases, and simpler alternatives.
