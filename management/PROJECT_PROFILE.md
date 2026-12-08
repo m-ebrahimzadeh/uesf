@@ -16,7 +16,7 @@ Applies to all milestones, tasks, and environments participating in UESF develop
 1. **Project Identity**:
    * **Project Name**: Universal Engineering Skills Framework (UESF)
    * **Current Version**: `0.9.5` (Milestone M9.5 — Proportional Modularity Principle, Project-Adaptive `--readme` Mode & Canonical Living Architecture Blueprint)
-   * **Current Phase**: Milestones M1 (`v0.1.0`) through M9.4 (`v0.9.4`) Completed, Verified, and Accepted on `main`; Milestone M9.5 (`v0.9.5`, `TASK-037`) Verified and Staged on `feat/TASK-037-modularity-readme-architecture` awaiting Human Stakeholder merge sign-off (`v1.0.0` reserved for future `A3` Human Stakeholder release gate)
+   * **Current Phase**: Milestones M1 (`v0.1.0`) through M9.5 (`v0.9.5`) Completed, Verified, and Accepted on `main` (`v1.0.0` reserved for future `A3` Human Stakeholder release gate)
    * **Canonical Local Repository Path**: `c:/Users/user/Project/uesf`
    * **Canonical Remote Git Repository**: `https://github.com/m-ebrahimzadeh/uesf` (`DEC-012`)
    * **Founding CTO & Chief Architect**: Activated (`CTO` Role, Autonomy Level `A2` for routine governance / `A3` for human-gated decisions)
