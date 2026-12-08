@@ -1,8 +1,8 @@
 {
   "framework": "Universal Engineering Skills Framework (UESF)",
-  "version": "0.9.4",
-  "source_sha256": "45ab045ec995bdbffb854834537124a0954b9ed182b729558a68650b89423de1",
-  "source_sha256_short": "45ab045ec995",
+  "version": "0.9.5",
+  "source_sha256": "72319f29fce62ba27eb53fb16ef9eba1c3860554d3a0daff26bd5cad7ce82610",
+  "source_sha256_short": "72319f29fce6",
   "bundle_count": 12,
   "bundles": [
     {

@@ -2,9 +2,9 @@
 description: "UESF Unified Session-Entry & Context Reconstruction Workflow (/uesf-status)"
 ---
 
-* **Activation Banner Rule**: Begin your first response with: `**[UESF v0.9.4 | Active: uesf-status | Autonomy: A0 (Read-Only)]**`
+* **Activation Banner Rule**: Begin your first response with: `**[UESF v0.9.5 | Active: uesf-status | Autonomy: A0 (Read-Only)]**`
 
-## UESF Embedded Core & Policy Invariants (`v0.9.4`)
+## UESF Embedded Core & Policy Invariants (`v0.9.5`)
 1. **Autonomy Tiers (`policies/AUTONOMY_POLICY.md`)**:
    * `A0` (Advisory & Discovery — Read-Only, zero file writes/edits, zero task contracting).
    * `A1` (Bounded Execution — execute only explicitly contracted steps within file boundaries).
@@ -23,7 +23,10 @@ description: "UESF Unified Session-Entry & Context Reconstruction Workflow (/ues
 6. **Single-Sentence Closing Action Prompt (`core/UNIVERSAL_AGENT_OPERATING_MODEL.md`, `DSC-006`)**:
    * End every UESF skill response with **one concise, actionable sentence** starting with `**Next:**` recommending the single best next step—no lengthy explanations or multi-option lists.
    * On completed execution or handoff, include a ready-to-use `/uesf-<name>` command populated with concrete known context (`TASK-XXX`, `DSC-XXX`, `HO-TASK-XXX-YY`) without fabricating unknown IDs (adapt prefix to `$uesf-<name>` in Codex or `/uesf-<name>.md` in Cline when active). On `A0`/`A3` pauses or `BLOCKED` halts, state the exact in-chat reply, approval, or unblock action needed without prematurely recommending a gated downstream command.
-   * Exceptions: a 5-line Handoff Summary Card whose `Next Command` line already names the next step satisfies this rule without duplication; `/uesf-init` Stage 3 keeps its 3-command newcomer welcome card.
+   * Exceptions: a 5-line Handoff Summary Card whose `Next Command` line already names the next step satisfies this rule without duplication; `/uesf-init` Stage 3 keeps its newcomer welcome card.
+7. **Proportional Modularity & Living Architecture Blueprint (`core/UNIVERSAL_AGENT_OPERATING_MODEL.md`, `policies/SOURCE_OF_TRUTH_POLICY.md`, `DEC-036`)**:
+   * Never assume a repository will permanently remain a standalone app: decouple pure core/domain logic from delivery/host entrypoints (CLI args, HTTP/UI transport, storage drivers, ambient globals) via narrow public interfaces and unidirectional dependencies—designing for extractability without speculative single-implementation wrappers (`DEC-030`).
+   * Consult the canonical living architecture blueprint registered in `KNOWLEDGE_MAP.md` (`docs/ARCHITECTURE.md` / `ARCH-001`, or `core/FRAMEWORK_ARCHITECTURE.md` in UESF Core) when planning or modifying module boundaries, and keep it synchronized within `Standard-Contract` tasks that alter module topology, interfaces, or data flows.
 
 ---
 ## Canonical Specification (`workflows/STATUS_WORKFLOW.md`)
@@ -32,10 +35,10 @@ description: "UESF Unified Session-Entry & Context Reconstruction Workflow (/ues
 * **Document ID**: UESF-WKFL-003
 * **Canonical Path**: workflows/STATUS_WORKFLOW.md
 * **Workflow Trigger**: /uesf-status
-* **Version**: 0.8.0
+* **Version**: 0.9.0
 * **Status**: Verified
 * **Owner**: CTO
-* **Last Updated**: 2026-11-22
+* **Last Updated**: 2026-12-08
 
 ## 1. Purpose & Command Trigger
 Define the unified session-entry and context-reconstruction workflow for `/uesf-status [optional-target]` (`uesf-status`), enabling any local coding agent or cloud-based chat session to rapidly reconstruct project identity, architecture, verified repository state, recorded progress, active tasks, blockers, and logical next steps without requiring the user to re-explain project history.
@@ -62,9 +65,9 @@ Per `core/CAPABILITY_MODEL.md` and `protocols/KNOWLEDGE_SYNCHRONIZATION.md`, `/u
 1. **Hydrate Operational Context (Low-Token Control Plane)**:
    * Load `CONTEXT_SNAPSHOT.md` (which embeds `PROJECT_PROFILE.md`/`EXTENSION.md`, `ACTIVE_TASKS.md`, `DECISION_LOG.md`, `KNOWLEDGE_MAP.md`, and the automated `[DRIFT_CHECK]` results) plus live `git status -sb` / `git log -n 5 --oneline` when local `CAP-GIT` is available.
    * When `CAP-FS` or `CAP-MCP` is available, inspect `<ctrlDir>/handoffs/` live and surface any pending Outbound (`HO-TASK-XXX-01.md` / `HO-TASK-XXX-03.md`) or unaccepted Inbound (`HO-TASK-XXX-02.md` / `HO-TASK-XXX-04.md`) handoff files in Part 3 and Part 5 of the briefing without modifying `CONTEXT_SNAPSHOT.md`.
-   * Do **not** bulk-load all permanent documentation in `docs/` during baseline hydration; use the `KNOWLEDGE_MAP.md` routing table to know what documents exist and where they live.
+   * Do **not** bulk-load all permanent documentation in `docs/` during baseline hydration; use the `KNOWLEDGE_MAP.md` routing table to know what documents exist (including the canonical living architecture blueprint `ARCH-001` / `docs/ARCHITECTURE.md`, or whether `TASK-002` is pending to create it) and where they live.
 2. **Optional Targeted Deep-Resume (`/uesf-status <TASK-ID or topic>`)**:
-   * If the user supplies a specific Task ID, role, or feature topic (e.g., `/uesf-status TASK-020` or `/uesf-status adapters`), use `KNOWLEDGE_MAP.md` to selectively read the 1–3 permanent project specifications in `docs/` (or UESF layer directories) relevant to that target so work can resume immediately.
+   * If the user supplies a specific Task ID, role, or feature topic (e.g., `/uesf-status TASK-020` or `/uesf-status adapters`), use `KNOWLEDGE_MAP.md` to selectively read the canonical architecture blueprint (`ARCH-001` / `docs/ARCHITECTURE.md`, when architectural or module boundaries are relevant) and the 1–3 permanent project specifications in `docs/` (or UESF layer directories) relevant to that target so work can resume immediately.
 3. **Present the Five-Part Session-Resume Briefing**:
    * **Part 1 — Project & Architecture Overview**: Project identity, version, tech stack / layer structure, and key architectural decisions (`DEC-*`).
    * **Part 2 — Epistemic State & Repository Parity (`[VERIFIED]` vs. `[RECORDED]` vs. `[UNKNOWN]`)**: Current branch, latest commits, working-tree cleanliness, `KNOWLEDGE_MAP.md` file parity, and explicit disclosure of any unverified/inaccessible items.
@@ -73,7 +76,7 @@ Per `core/CAPABILITY_MODEL.md` and `protocols/KNOWLEDGE_SYNCHRONIZATION.md`, `/u
    * **Part 5 — Recommended Next Step**: End with **one** concise, actionable closing sentence (`**Next:** ...`) recommending the single highest-priority next command (e.g., `/uesf-discovery`, `/uesf-cto`, `/uesf-developer`) populated with known context (`TASK-XXX`, `DSC-XXX`, `HO-TASK-XXX-YY`), avoiding multi-option lists or lengthy explanations.
 
 ## 5. Epistemic & Output Formatting Rules
-* Begin the response with: `**[UESF v0.8.0 | Active: /uesf-status | Mode: <Local-Verified | Cloud-Remote | Snapshot-Paste> | Autonomy: A0]**`
+* Begin the response with the active compiled UESF version banner at the top of this skill (`**[UESF vX.Y.Z | Active: uesf-status | Mode: <Local-Verified | Cloud-Remote | Snapshot-Paste> | Autonomy: A0]**`).
 * Strictly separate **Verified Repository Facts** (confirmed by live Git/FS probes or deterministic snapshot probes) from **Recorded Ledger Information** (task/decision tables) and **Unknowns** (`policies/VERIFICATION_POLICY.md`).
 
 ## 6. Guardrails & Non-Overlap Boundaries
@@ -85,4 +88,4 @@ Per `core/CAPABILITY_MODEL.md` and `protocols/KNOWLEDGE_SYNCHRONIZATION.md`, `/u
 * **Protocols & Workflows**: `protocols/KNOWLEDGE_SYNCHRONIZATION.md`, `protocols/HANDOFF_PROTOCOL.md`, `workflows/INIT_WORKFLOW.md`, `workflows/HANDOFF_WORKFLOW.md`
 * **Management**: `management/KNOWLEDGE_MAP.md`, `management/ACTIVE_TASKS.md`, `management/DECISION_LOG.md`
 
-<!-- UESF-BUNDLE-METADATA: bundle=uesf-status command=/uesf-status source=workflows/STATUS_WORKFLOW.md version=0.9.4 sha256=45ab045ec995bdbffb854834537124a0954b9ed182b729558a68650b89423de1 short_sha256=45ab045ec995 -->
+<!-- UESF-BUNDLE-METADATA: bundle=uesf-status command=/uesf-status source=workflows/STATUS_WORKFLOW.md version=0.9.5 sha256=72319f29fce62ba27eb53fb16ef9eba1c3860554d3a0daff26bd5cad7ce82610 short_sha256=72319f29fce6 -->

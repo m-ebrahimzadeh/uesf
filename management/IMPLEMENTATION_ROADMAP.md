@@ -1,16 +1,16 @@
 # Implementation Roadmap
 * **Document ID**: UESF-MGMT-006
 * **Canonical Path**: management/IMPLEMENTATION_ROADMAP.md
-* **Version**: 0.9.4
+* **Version**: 0.9.5
 * **Status**: Verified
 * **Owner**: CTO
-* **Last Updated**: 2026-11-23
+* **Last Updated**: 2026-12-08
 
 ## 1. Purpose
 Define the phased, dependency-ordered engineering roadmap for evolving UESF from foundational specifications to complete universal agent Skills, platform adapters, feature discovery workflows, and project integrations.
 
 ## 2. Scope
-Covers Milestones M1 through M10 of UESF development in alignment with `DEC-007` and `DEC-017`–`DEC-035` (`management/DECISION_LOG.md`).
+Covers Milestones M1 through M10 of UESF development in alignment with `DEC-007` and `DEC-017`–`DEC-036` (`management/DECISION_LOG.md`).
 
 ## 3. Phased Engineering Roadmap
 
@@ -65,6 +65,10 @@ Covers Milestones M1 through M10 of UESF development in alignment with `DEC-007`
 ### Milestone M9.4: WSL / `npm 9.x` `npx` Compatibility & WSL Adapter Hardening (`v0.9.4`) — *COMPLETED & ACCEPTED*
 * **Objective**: Rename `"build"` to `"build-dist"` in `package.json` `scripts` to eliminate `pacote` Git-prepare failures under Ubuntu/WSL `npm 9.x`, extend `bin/uesf.mjs` (`0.9.4`) extension/CLI detection for `.vscode-server*`, `.antigravity-server`, and `~/.gemini/antigravity-cli`, replace silent `0`-target exits in `install`/`check`/`doctor` with explicit warnings/statuses, and enforce the `CLI_PACOTE_PREPARE_TRIGGER` guard in `management/validation/audit.ps1` (`DSC-008`, `DEC-035`).
 * **Status**: `ACCEPTED` (`TASK-036`, commit `74ef853`, merged to `main` and tagged `v0.9.4` per `DEC-035`, verified via `EV-TASK-036-01` and `HO-TASK-036-02`).
+
+### Milestone M9.5: Proportional Modularity Principle, Project-Adaptive `--readme` Mode & Canonical Living Architecture Blueprint (`v0.9.5`) — *COMPLETED & ACCEPTED*
+* **Objective**: Codify Rule `7.` (**Proportional Modularity & Extractability**) in `core/UNIVERSAL_AGENT_OPERATING_MODEL.md` (`0.5.0`), Invariant `7.` in `coreInvariantsBlock` (`bin/uesf.mjs` `0.9.5`), Role Skills, and `Standard-Contract` boundary scope without speculative over-abstraction (`DEC-030`); upgrade `/uesf-documentation` (`0.3.0`, `A1/A2`) with project-adaptive `--readme` mode and epistemic anti-fabrication guardrails; and establish `docs/ARCHITECTURE.md` (`ARCH-001` in `.uesf/KNOWLEDGE_MAP.md`) as every UESF-managed repository's canonical living architecture blueprint with the 4-artifact Domain 2/Domain 3 non-overlap boundary (`policies/SOURCE_OF_TRUTH_POLICY.md` `0.4.0`), 7-aspect `Architect` stewardship (`0.4.0`), UESF Core Mermaid topology (`core/FRAMEWORK_ARCHITECTURE.md` `0.4.0`), and non-destructive `/uesf-init` (`0.11.0`) `ARCH-001` indexing or `TASK-002` (`PROPOSED`) seeding (`DSC-009`, `DEC-036`).
+* **Status**: `ACCEPTED` (`TASK-037`, commit `6b74113`, merged to `main` and tagged `v0.9.5` per `DEC-036`, verified via `EV-TASK-037-01` and `HO-TASK-037-02`).
 
 ### Milestone M10: Production Release Readiness & `A3` Human Sign-Off (`v1.0.0`) — *FUTURE (`A3` HUMAN-GATED)*
 * **Objective**: Validate UESF across live feature discovery cycles and downstream project extensions, and promote to `v1.0.0` **only upon explicit `A3` Human Stakeholder release authorization** (`policies/AUTONOMY_POLICY.md`).

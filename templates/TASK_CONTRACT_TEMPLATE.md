@@ -1,11 +1,11 @@
 # Task Contract Template
 * **Document ID**: UESF-TMPL-002
 * **Canonical Path**: templates/TASK_CONTRACT_TEMPLATE.md
-* **Version**: 0.2.1
+* **Version**: 0.3.0
 * **Status**: Verified
 * **Owner**: CTO
 * **Target Layer**: Layer 3
-* **Last Updated**: 2026-11-17
+* **Last Updated**: 2026-12-08
 
 ## 1. Purpose
 Provide the standardized copy-paste Markdown template for creating primary Task Contracts (`TASK-XXX`) and bounded delegated subtasks (`TASK-XXX.Y`) per `protocols/TASK_CONTRACT_PROTOCOL.md`.
@@ -28,6 +28,8 @@ Provide the standardized copy-paste Markdown template for creating primary Task 
     * <Explicit target files, directories, or components>
   * **Exclusions**:
     * <Explicitly off-limits files, layers, or actions>
+  * **Module & Interface Boundaries**:
+    * <Affected modules, public interfaces/exports touched, dependency constraints, and whether canonical architecture blueprint (`ARCH-001` / `docs/ARCHITECTURE.md`) requires synchronization>
 * **Acceptance Criteria**:
   1. <Testable Criterion 1>
   2. <Testable Criterion 2>

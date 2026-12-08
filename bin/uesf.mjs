@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
-const FW_VERSION = '0.9.4';
+const FW_VERSION = '0.9.5';
 
 function toPosix(p) {
   return p.replace(/\\/g, '/');
@@ -378,19 +378,22 @@ export function runBuildDist() {
     '6. **Single-Sentence Closing Action Prompt (`core/UNIVERSAL_AGENT_OPERATING_MODEL.md`, `DSC-006`)**:',
     '   * End every UESF skill response with **one concise, actionable sentence** starting with `**Next:**` recommending the single best next step—no lengthy explanations or multi-option lists.',
     '   * On completed execution or handoff, include a ready-to-use `/uesf-<name>` command populated with concrete known context (`TASK-XXX`, `DSC-XXX`, `HO-TASK-XXX-YY`) without fabricating unknown IDs (adapt prefix to `$uesf-<name>` in Codex or `/uesf-<name>.md` in Cline when active). On `A0`/`A3` pauses or `BLOCKED` halts, state the exact in-chat reply, approval, or unblock action needed without prematurely recommending a gated downstream command.',
-    '   * Exceptions: a 5-line Handoff Summary Card whose `Next Command` line already names the next step satisfies this rule without duplication; `/uesf-init` Stage 3 keeps its 3-command newcomer welcome card.',
+    '   * Exceptions: a 5-line Handoff Summary Card whose `Next Command` line already names the next step satisfies this rule without duplication; `/uesf-init` Stage 3 keeps its newcomer welcome card.',
+    '7. **Proportional Modularity & Living Architecture Blueprint (`core/UNIVERSAL_AGENT_OPERATING_MODEL.md`, `policies/SOURCE_OF_TRUTH_POLICY.md`, `DEC-036`)**:',
+    '   * Never assume a repository will permanently remain a standalone app: decouple pure core/domain logic from delivery/host entrypoints (CLI args, HTTP/UI transport, storage drivers, ambient globals) via narrow public interfaces and unidirectional dependencies—designing for extractability without speculative single-implementation wrappers (`DEC-030`).',
+    '   * Consult the canonical living architecture blueprint registered in `KNOWLEDGE_MAP.md` (`docs/ARCHITECTURE.md` / `ARCH-001`, or `core/FRAMEWORK_ARCHITECTURE.md` in UESF Core) when planning or modifying module boundaries, and keep it synchronized within `Standard-Contract` tasks that alter module topology, interfaces, or data flows.',
   ].join('\n');
 
   const bundles = [
     { name: 'discovery',     kind: 'role',     source: 'roles/discovery/SKILL.md',         autonomy: 'A0 (Read-Only Lock)',  desc: 'UESF Feature Discovery & Requirements Strategist (Iterative A0 Brainstorming)', templates: ['templates/FEATURE_DISCOVERY_BRIEF_TEMPLATE.md'] },
     { name: 'cto',           kind: 'role',     source: 'roles/cto/SKILL.md',               autonomy: 'A2 (A3 Human-Gated)',  desc: 'UESF Founding CTO & Chief Architect (Governance, Task Contracting & Acceptance)', templates: ['templates/TASK_CONTRACT_TEMPLATE.md', 'templates/HANDOFF_PACKAGE_TEMPLATE.md'] },
-    { name: 'architect',     kind: 'role',     source: 'roles/architect/SKILL.md',         autonomy: 'A1/A2',                desc: 'UESF Architect Role (System Design, Interface Contracts & Layer Isolation)', templates: ['templates/PROJECT_EXTENSION_TEMPLATE.md'] },
+    { name: 'architect',     kind: 'role',     source: 'roles/architect/SKILL.md',         autonomy: 'A1/A2',                desc: 'UESF Architect Role (System Design, Modular Boundaries & Living Architecture Blueprint)', templates: ['templates/PROJECT_EXTENSION_TEMPLATE.md'] },
     { name: 'developer',     kind: 'role',     source: 'roles/developer/SKILL.md',         autonomy: 'A1/A2',                desc: 'UESF Developer Role (Bounded Implementation, Unit Tests & Branch Hygiene)', templates: ['templates/EVIDENCE_PACKAGE_TEMPLATE.md', 'templates/KDP_TEMPLATE.md'] },
     { name: 'qa',            kind: 'role',     source: 'roles/qa/SKILL.md',                autonomy: 'A1/A2',                desc: 'UESF QA Role (Independent Verification, Acceptance Audits & Regression Checks)', templates: ['templates/EVIDENCE_PACKAGE_TEMPLATE.md'] },
     { name: 'devops',        kind: 'role',     source: 'roles/devops/SKILL.md',            autonomy: 'A1/A2',                desc: 'UESF DevOps Role (Build/Dist Automation, Git Workflows & Environment Tooling)', templates: ['templates/EVIDENCE_PACKAGE_TEMPLATE.md'] },
     { name: 'security',      kind: 'role',     source: 'roles/security/SKILL.md',          autonomy: 'A1/A2',                desc: 'UESF Security Role (Threat Modeling, Secret Hygiene & Prompt-Injection Gates)', templates: ['templates/ESCALATION_RECORD_TEMPLATE.md'] },
     { name: 'sre',           kind: 'role',     source: 'roles/sre/SKILL.md',               autonomy: 'A1/A2',                desc: 'UESF SRE Role (Operational Readiness, Observability & Rollback Verification)', templates: ['templates/EVIDENCE_PACKAGE_TEMPLATE.md'] },
-    { name: 'documentation', kind: 'role',     source: 'roles/documentation/SKILL.md',     autonomy: 'A1',                   desc: 'UESF Documentation Role (Specification Formatting, Link Integrity & Mirrors)', templates: ['templates/KDP_TEMPLATE.md'] },
+    { name: 'documentation', kind: 'role',     source: 'roles/documentation/SKILL.md',     autonomy: 'A1/A2',                desc: 'UESF Documentation Role (--readme Project Entrypoints, Spec Formatting & Link/Mirror Sync)', templates: ['templates/KDP_TEMPLATE.md'] },
     { name: 'init',          kind: 'workflow', source: 'workflows/INIT_WORKFLOW.md',       autonomy: 'A0 -> A1 on Approval', desc: 'UESF Project Initialization Workflow (/uesf-init - A0 Audit & .uesf/ Scaffold)', templates: ['templates/PROJECT_EXTENSION_TEMPLATE.md'] },
     { name: 'handoff',       kind: 'workflow', source: 'workflows/HANDOFF_WORKFLOW.md',    autonomy: 'A0/A1',                desc: 'UESF Session-Exit Handoff Workflow (/uesf-handoff - Package Work & Evidence)', templates: ['templates/HANDOFF_PACKAGE_TEMPLATE.md', 'templates/EVIDENCE_PACKAGE_TEMPLATE.md'] },
     { name: 'status',        kind: 'workflow', source: 'workflows/STATUS_WORKFLOW.md',     autonomy: 'A0 (Read-Only)',       desc: 'UESF Unified Session-Entry & Context Reconstruction Workflow (/uesf-status)', templates: [] },
@@ -580,51 +583,80 @@ export function runInitProject(projDirArg = '.') {
     const extVer = extVerMatch ? extVerMatch[1].trim() : '0.1.0';
     const today = new Date().toISOString().slice(0, 10);
 
+    const existingMdRel = discoverSnapshotMdFiles(projPath);
+    const archCandidateLower = new Set([
+      'docs/architecture.md',
+      'architecture.md',
+      'docs/architecture/overview.md',
+      'docs/architecture/readme.md',
+    ]);
+    const detectedArchRel =
+      existingMdRel.find((r) => archCandidateLower.has(r.toLowerCase())) || '';
+    const detectedReadmeRel =
+      existingMdRel.find((r) => r.toLowerCase() === 'readme.md') || '';
+
     const kmDest = path.join(projPath, '.uesf/KNOWLEDGE_MAP.md');
     if (!fs.existsSync(kmDest)) {
-      writeLf(
-        kmDest,
-        [
-          '# Project Knowledge Map & Source-of-Truth Registry',
-          '* **Document ID**: PROJ-MGMT-004',
-          '* **Canonical Path**: .uesf/KNOWLEDGE_MAP.md',
-          '* **Version**: 0.1.0',
-          '* **Status**: Active',
-          '* **Owner**: CTO',
-          `* **Last Updated**: ${today}`,
-          '',
-          '## 1. Registered Project Documents',
-          '| Doc ID | Repository Path | Category | Owner | Version | Status |',
-          '| :--- | :--- | :--- | :--- | :--- | :--- |',
-          `| \`PROJ-EXT-001\` | \`.uesf/EXTENSION.md\` | Project Extension | CTO | \`${extVer}\` | Active |`,
-          '| `PROJ-MGMT-002` | `.uesf/ACTIVE_TASKS.md` | Operational State | CTO | `0.1.0` | Active |',
-          '| `PROJ-MGMT-003` | `.uesf/DECISION_LOG.md` | Operational State | CTO | `0.1.0` | Active |',
-          '| `PROJ-MGMT-004` | `.uesf/KNOWLEDGE_MAP.md` | Operational State | CTO | `0.1.0` | Active |',
-          '',
-        ].join('\n')
-      );
+      const kmLines = [
+        '# Project Knowledge Map & Source-of-Truth Registry',
+        '* **Document ID**: PROJ-MGMT-004',
+        '* **Canonical Path**: .uesf/KNOWLEDGE_MAP.md',
+        '* **Version**: 0.1.0',
+        '* **Status**: Active',
+        '* **Owner**: CTO',
+        `* **Last Updated**: ${today}`,
+        '',
+        '## 1. Registered Project Documents',
+        '| Doc ID | Repository Path | Category | Owner | Version | Status |',
+        '| :--- | :--- | :--- | :--- | :--- | :--- |',
+        `| \`PROJ-EXT-001\` | \`.uesf/EXTENSION.md\` | Project Extension | CTO | \`${extVer}\` | Active |`,
+        '| `PROJ-MGMT-002` | `.uesf/ACTIVE_TASKS.md` | Operational State | CTO | `0.1.0` | Active |',
+        '| `PROJ-MGMT-003` | `.uesf/DECISION_LOG.md` | Operational State | CTO | `0.1.0` | Active |',
+        '| `PROJ-MGMT-004` | `.uesf/KNOWLEDGE_MAP.md` | Operational State | CTO | `0.1.0` | Active |',
+      ];
+      if (detectedReadmeRel) {
+        kmLines.push(
+          `| \`DOC-001\` | \`${detectedReadmeRel}\` | Project Entrypoint | Documentation | \`N/A\` | Active |`
+        );
+      }
+      if (detectedArchRel) {
+        kmLines.push(
+          `| \`ARCH-001\` | \`${detectedArchRel}\` | Architecture | Architect | \`N/A\` | Active |`
+        );
+      }
+      kmLines.push('');
+      writeLf(kmDest, kmLines.join('\n'));
     }
+
+    const kmCurrentText = readNormalized(kmDest);
+    const hasRegisteredArch =
+      Boolean(detectedArchRel) ||
+      /^\| `ARCH-\d+` \|/m.test(kmCurrentText) ||
+      /\|[^|]*Architecture[^|]*\|/i.test(kmCurrentText);
 
     const tasksDest = path.join(projPath, '.uesf/ACTIVE_TASKS.md');
     if (!fs.existsSync(tasksDest)) {
-      writeLf(
-        tasksDest,
-        [
-          '# Active Tasks Registry',
-          '* **Document ID**: PROJ-MGMT-002',
-          '* **Canonical Path**: .uesf/ACTIVE_TASKS.md',
-          '* **Version**: 0.1.0',
-          '* **Status**: Active',
-          '* **Owner**: CTO',
-          `* **Last Updated**: ${today}`,
-          '',
-          '## 1. Current Task Registry',
-          '| Task ID | Title | Responsible Role | Reviewer Role | Target Workspace | Autonomy | State | Evidence / Notes |',
-          '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
-          '| `TASK-001` | Initialize UESF Project Control Plane (.uesf/) | CTO / DevOps | Human Stakeholder | Engineering Workspace | `A1` | `ACCEPTED` | Initialized via /uesf-init. |',
-          '',
-        ].join('\n')
-      );
+      const taskLines = [
+        '# Active Tasks Registry',
+        '* **Document ID**: PROJ-MGMT-002',
+        '* **Canonical Path**: .uesf/ACTIVE_TASKS.md',
+        '* **Version**: 0.1.0',
+        '* **Status**: Active',
+        '* **Owner**: CTO',
+        `* **Last Updated**: ${today}`,
+        '',
+        '## 1. Current Task Registry',
+        '| Task ID | Title | Responsible Role | Reviewer Role | Target Workspace | Autonomy | State | Evidence / Notes |',
+        '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
+        '| `TASK-001` | Initialize UESF Project Control Plane (.uesf/) | CTO / DevOps | Human Stakeholder | Engineering Workspace | `A1` | `ACCEPTED` | Initialized via /uesf-init. |',
+      ];
+      if (!hasRegisteredArch) {
+        taskLines.push(
+          '| `TASK-002` | Author Canonical Living Architecture Blueprint (docs/ARCHITECTURE.md) | Architect | CTO | Engineering Workspace | `A1` | `PROPOSED` | Seeded via /uesf-init (no architecture blueprint detected). |'
+        );
+      }
+      taskLines.push('');
+      writeLf(tasksDest, taskLines.join('\n'));
     }
 
     const decDest = path.join(projPath, '.uesf/DECISION_LOG.md');

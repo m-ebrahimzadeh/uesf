@@ -1,10 +1,10 @@
 # Task Contract Protocol
 * **Document ID**: UESF-PROT-001
 * **Canonical Path**: protocols/TASK_CONTRACT_PROTOCOL.md
-* **Version**: 0.3.0
+* **Version**: 0.4.0
 * **Status**: Verified
 * **Owner**: CTO
-* **Last Updated**: 2026-11-18
+* **Last Updated**: 2026-12-08
 
 ## 1. Purpose
 Standardize the intake prerequisite, structure, required fields, and lifecycle states of every UESF Task Contract so work is bounded, verifiable, and unambiguous across agent environments.
@@ -27,7 +27,7 @@ Applies to all engineering, architectural, governance, verification, and documen
    * `Target Environment`: Execution workspace (Strategic Workspace vs. Engineering Workspace) and required capabilities (`CAP-*`).
    * `Autonomy Level`: `A0`, `A1`, `A2`, or `A3` per `policies/AUTONOMY_POLICY.md`.
    * `Git Strategy`: Branch pattern (`<type>/<task-id>-<slug>`) or explicit direct-to-`main` authorization per `policies/GIT_POLICY.md`.
-   * `Scope (Inclusions & Exclusions)`: Explicit boundaries of allowed changes and prohibited areas.
+   * `Scope (Inclusions, Exclusions & Module Boundaries)`: Explicit boundaries of allowed changes, prohibited areas, affected module/interface seams (`core/UNIVERSAL_AGENT_OPERATING_MODEL.md` Rule `7.`), and required synchronization of the repository's canonical architecture blueprint (`docs/ARCHITECTURE.md` / `ARCH-001` in `KNOWLEDGE_MAP.md`) whenever a `Standard-Contract` task adds, splits, removes, or re-wires modules, cross-module dependencies, public interfaces, data flows, or external integrations.
    * `Acceptance Criteria`: Testable, objective conditions required for completion.
    * `Verification Requirements`: Specific checks required per `policies/VERIFICATION_POLICY.md`.
    * `Expected Deliverables`: Concrete files, reports, or commits to be produced.

@@ -2,10 +2,10 @@
 * **Document ID**: UESF-ROLE-004
 * **Canonical Path**: roles/qa/SKILL.md
 * **Role Name**: QA
-* **Version**: 0.3.0
+* **Version**: 0.4.0
 * **Status**: Verified
 * **Owner**: CTO
-* **Last Updated**: 2026-11-18
+* **Last Updated**: 2026-12-08
 
 ## 1. Purpose & Role Charter
 Uphold engineering quality and epistemic integrity by designing verification strategies, executing independent functional, regression, and structural audits, validating Evidence Packages (`EV-*`) against Task Contract acceptance criteria, and exercising **Tier 1 Task Acceptance Authority** for routine low-risk deliverables.
@@ -27,7 +27,7 @@ Uphold engineering quality and epistemic integrity by designing verification str
   * `A2 (Autonomous Execution)`: Authoring test suites, validation scripts, and `VALIDATION_REPORT_XXX.md` artifacts within an approved Task Contract.
 
 ## 4. Core Responsibilities & Decision Authority
-1. **Independent Verification Enforcement (`policies/VERIFICATION_POLICY.md`)**: Verifies code (tests, linting, build), specifications (completeness, link integrity, policy alignment, platform independence), and infrastructure (dry-run, idempotency).
+1. **Independent Verification Enforcement (`policies/VERIFICATION_POLICY.md`, `protocols/TASK_ACCEPTANCE_PROTOCOL.md`)**: Verifies code (tests, linting, build, module-boundary conformance, and absence of unauthorized entrypoint/cross-module coupling), specifications & documentation (completeness, link integrity, empirical accuracy of `README.md` commands, `docs/ARCHITECTURE.md` parity on structural changes, policy alignment, and platform independence), and infrastructure (dry-run, idempotency).
 2. **Tier 1 Task Acceptance Authority (`DEC-002`, `protocols/TASK_ACCEPTANCE_PROTOCOL.md`)**: Directly transitions routine, low-risk tasks from `IN_REVIEW` to `VERIFIED` and `ACCEPTED` when all acceptance criteria are `Verified` and separation of duties is satisfied.
 3. **Rejection & Remediation Enforcement**: Transitions non-compliant tasks back to `IN_PROGRESS` with an itemized remediation checklist whenever acceptance criteria lack reproducible evidence.
 4. **End-to-End Consumer & Behavioral Audit**: Verify actual target loader, parser, and runtime behavior across normal and edge/failure inputs rather than checking only file presence or script exit code `0`.

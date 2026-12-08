@@ -1,10 +1,10 @@
 # Source of Truth Policy
 * **Document ID**: UESF-POL-007
 * **Canonical Path**: policies/SOURCE_OF_TRUTH_POLICY.md
-* **Version**: 0.3.0
+* **Version**: 0.4.0
 * **Status**: Verified
 * **Owner**: CTO
-* **Last Updated**: 2026-11-18
+* **Last Updated**: 2026-12-08
 
 ## 1. Purpose
 Prevent competing, fragmented, or contradictory documentation by assigning a single authoritative canonical location to every information category across the hybrid repository-and-workspace architecture and across downstream projects.
@@ -14,10 +14,15 @@ Applies to all specifications, policies, protocols, role skills, lifecycle workf
 
 ## 3. Rules and Requirements
 1. **Single Authoritative Location (`DEC-004`)**: Every canonical document MUST have exactly one authoritative location registered in `management/KNOWLEDGE_MAP.md` (or `.uesf/KNOWLEDGE_MAP.md` in downstream projects).
-2. **Three-Domain Knowledge Partitioning (`DEC-022`)**:
+2. **Three-Domain Knowledge Partitioning & Four-Artifact Non-Overlap Boundary (`DEC-022`, `DEC-036`)**:
    * **Domain 1 — Universal Framework Specifications**: Canonical in the UESF Git repository (`core/`, `policies/`, `protocols/`, `roles/`, `workflows/`, `adapters/`, `extensions/`, `templates/`). Never duplicated as editable files inside downstream projects.
-   * **Domain 2 — Permanent Project Documentation**: Canonical in the downstream project's native documentation directories (e.g., `README.md`, `docs/architecture/`, `docs/specs/`, `docs/product/`, `docs/ROADMAP.md`) and indexed by `.uesf/KNOWLEDGE_MAP.md`.
-   * **Domain 3 — Operational Project State**: Canonical in `management/` (for UESF itself) or `.uesf/` (for downstream projects: `EXTENSION.md`, `KNOWLEDGE_MAP.md`, `ACTIVE_TASKS.md`, `DECISION_LOG.md`).
+   * **Domain 2 — Permanent Project Documentation**: Canonical in the downstream project's native documentation paths and indexed by `.uesf/KNOWLEDGE_MAP.md`, maintaining strict separation between:
+     * **`README.md` (External & Newcomer Front Door)**: Self-sufficient entrypoint covering problem statement, capabilities, 30,000-foot architectural mental model, verified install/configure/run/test workflows, practical usage & integration examples, and a direct link to the canonical architecture blueprint—without duplicating deep internal dependency matrices or governance ledgers.
+     * **`docs/ARCHITECTURE.md` (Canonical Living Architecture Blueprint)**: Default path for new UESF-managed architecture docs (or any existing brownfield architecture path adopted in place and registered as `ARCH-001` in `.uesf/KNOWLEDGE_MAP.md`; `core/FRAMEWORK_ARCHITECTURE.md` in UESF Core). Serves as the authoritative living blueprint for developers and AI agents covering system principles, module boundaries & responsibilities, dependency direction, data/control flows, key interfaces & external dependencies, active `DEC-XXX` trade-offs, and extension/extraction seams—loaded selectively on demand rather than embedded in `CONTEXT_SNAPSHOT.md`.
+     * **Domain & Feature Docs (`docs/specs/`, `docs/product/`, `docs/ROADMAP.md`)**: Detailed feature specifications, PRDs, and roadmaps.
+   * **Domain 3 — Operational Project State**: Canonical in `management/` (for UESF itself) or `.uesf/` (for downstream projects):
+     * **`.uesf/EXTENSION.md`**: Concise, delta-only operational control plane (repository coordinates, `[VERIFIED]` quality gates, Git conventions, high-risk paths, and pointer to `ARCH-001`—never duplicating full architectural prose).
+     * **`.uesf/DECISION_LOG.md`, `.uesf/ACTIVE_TASKS.md`, `.uesf/KNOWLEDGE_MAP.md`**: Chronological `DEC-XXX`/`OQ-XXX` ledger (cited by ID from `docs/ARCHITECTURE.md`), active `TASK-XXX` ledger, and document routing index.
 3. **Machine-Generated Derived Artifacts (`dist/` and `CONTEXT_SNAPSHOT.md`, `DEC-021`, `DEC-023`)**:
    * Compiled skill/command bundles in `dist/` and context snapshots (`management/CONTEXT_SNAPSHOT.md` or `.uesf/CONTEXT_SNAPSHOT.md`) are **100% deterministic, script-generated derived mirrors**.
    * Humans and agents MUST NEVER manually edit files in `dist/` or `CONTEXT_SNAPSHOT.md`; all updates must be made to the canonical source files and propagated automatically via `scripts/sync-snapshot.*`, `.git/hooks/pre-commit`, and `scripts/build-dist.*`.

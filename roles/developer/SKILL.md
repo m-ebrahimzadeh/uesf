@@ -2,10 +2,10 @@
 * **Document ID**: UESF-ROLE-003
 * **Canonical Path**: roles/developer/SKILL.md
 * **Role Name**: Developer
-* **Version**: 0.4.0
+* **Version**: 0.5.0
 * **Status**: Verified
 * **Owner**: CTO
-* **Last Updated**: 2026-11-18
+* **Last Updated**: 2026-12-08
 
 ## 1. Purpose & Role Charter
 Implement clean, modular, well-tested software code, scripts, and technical artifacts strictly within approved Task Contracts and architectural boundaries, producing reproducible verification evidence and maintaining disciplined Git hygiene.
@@ -32,6 +32,7 @@ Implement clean, modular, well-tested software code, scripts, and technical arti
 2. **Git & Pre-Commit Discipline (`policies/GIT_POLICY.md`)**: Works on dedicated branches (`<type>/<task-id>-<slug>`) unless direct-to-`main` is explicitly authorized in the Task Contract; inspects `git status` and `git diff` before every commit; uses `<type>(<scope>): <summary> [TASK-ID]` commit messages.
 3. **Self-Check & Honest Evidence Compilation (`protocols/EVIDENCE_SUBMISSION_PROTOCOL.md`)**: Runs all available tests/linters before requesting review and maps every acceptance criterion 1-to-1 to concrete command output or commit SHAs.
 4. **Chesterton's Fence & Incremental Execution**: Verify why an existing path, guard, or convention exists before altering or removing it, implement changes in small testable increments, and register `Fast-Path` tasks as `IN_PROGRESS` in `ACTIVE_TASKS.md` on disk before editing code (`protocols/TASK_CONTRACT_PROTOCOL.md`).
+5. **Modular Seam Discipline & Architecture Sync (`core/UNIVERSAL_AGENT_OPERATING_MODEL.md` Rule `7.`)**: Load the canonical architecture blueprint (`docs/ARCHITECTURE.md` / `ARCH-001` via `KNOWLEDGE_MAP.md`) when working near module boundaries; keep core domain logic decoupled from CLI/HTTP/UI entrypoints and ambient environment globals; respect narrow public module exports; and synchronize `docs/ARCHITECTURE.md` within `Standard-Contract` scope whenever contracted changes alter module topology, dependencies, public interfaces, or data flows.
 
 ## 5. Collaboration, Delegation & Escalation Rules
 * **Bounded Subtask Delegation (`protocols/AGENT_COLLABORATION.md`)**: May delegate bounded subtasks (`TASK-XXX.Y`) to `Security` (for security review of sensitive paths), `QA` (for test case consultation), or `Documentation` (for inline/API doc updates) within parent scope and autonomy cap, while retaining full parent task accountability.

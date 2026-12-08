@@ -2,10 +2,10 @@
 * **Document ID**: UESF-WKFL-003
 * **Canonical Path**: workflows/STATUS_WORKFLOW.md
 * **Workflow Trigger**: /uesf-status
-* **Version**: 0.8.0
+* **Version**: 0.9.0
 * **Status**: Verified
 * **Owner**: CTO
-* **Last Updated**: 2026-11-22
+* **Last Updated**: 2026-12-08
 
 ## 1. Purpose & Command Trigger
 Define the unified session-entry and context-reconstruction workflow for `/uesf-status [optional-target]` (`uesf-status`), enabling any local coding agent or cloud-based chat session to rapidly reconstruct project identity, architecture, verified repository state, recorded progress, active tasks, blockers, and logical next steps without requiring the user to re-explain project history.
@@ -32,9 +32,9 @@ Per `core/CAPABILITY_MODEL.md` and `protocols/KNOWLEDGE_SYNCHRONIZATION.md`, `/u
 1. **Hydrate Operational Context (Low-Token Control Plane)**:
    * Load `CONTEXT_SNAPSHOT.md` (which embeds `PROJECT_PROFILE.md`/`EXTENSION.md`, `ACTIVE_TASKS.md`, `DECISION_LOG.md`, `KNOWLEDGE_MAP.md`, and the automated `[DRIFT_CHECK]` results) plus live `git status -sb` / `git log -n 5 --oneline` when local `CAP-GIT` is available.
    * When `CAP-FS` or `CAP-MCP` is available, inspect `<ctrlDir>/handoffs/` live and surface any pending Outbound (`HO-TASK-XXX-01.md` / `HO-TASK-XXX-03.md`) or unaccepted Inbound (`HO-TASK-XXX-02.md` / `HO-TASK-XXX-04.md`) handoff files in Part 3 and Part 5 of the briefing without modifying `CONTEXT_SNAPSHOT.md`.
-   * Do **not** bulk-load all permanent documentation in `docs/` during baseline hydration; use the `KNOWLEDGE_MAP.md` routing table to know what documents exist and where they live.
+   * Do **not** bulk-load all permanent documentation in `docs/` during baseline hydration; use the `KNOWLEDGE_MAP.md` routing table to know what documents exist (including the canonical living architecture blueprint `ARCH-001` / `docs/ARCHITECTURE.md`, or whether `TASK-002` is pending to create it) and where they live.
 2. **Optional Targeted Deep-Resume (`/uesf-status <TASK-ID or topic>`)**:
-   * If the user supplies a specific Task ID, role, or feature topic (e.g., `/uesf-status TASK-020` or `/uesf-status adapters`), use `KNOWLEDGE_MAP.md` to selectively read the 1–3 permanent project specifications in `docs/` (or UESF layer directories) relevant to that target so work can resume immediately.
+   * If the user supplies a specific Task ID, role, or feature topic (e.g., `/uesf-status TASK-020` or `/uesf-status adapters`), use `KNOWLEDGE_MAP.md` to selectively read the canonical architecture blueprint (`ARCH-001` / `docs/ARCHITECTURE.md`, when architectural or module boundaries are relevant) and the 1–3 permanent project specifications in `docs/` (or UESF layer directories) relevant to that target so work can resume immediately.
 3. **Present the Five-Part Session-Resume Briefing**:
    * **Part 1 — Project & Architecture Overview**: Project identity, version, tech stack / layer structure, and key architectural decisions (`DEC-*`).
    * **Part 2 — Epistemic State & Repository Parity (`[VERIFIED]` vs. `[RECORDED]` vs. `[UNKNOWN]`)**: Current branch, latest commits, working-tree cleanliness, `KNOWLEDGE_MAP.md` file parity, and explicit disclosure of any unverified/inaccessible items.
@@ -43,7 +43,7 @@ Per `core/CAPABILITY_MODEL.md` and `protocols/KNOWLEDGE_SYNCHRONIZATION.md`, `/u
    * **Part 5 — Recommended Next Step**: End with **one** concise, actionable closing sentence (`**Next:** ...`) recommending the single highest-priority next command (e.g., `/uesf-discovery`, `/uesf-cto`, `/uesf-developer`) populated with known context (`TASK-XXX`, `DSC-XXX`, `HO-TASK-XXX-YY`), avoiding multi-option lists or lengthy explanations.
 
 ## 5. Epistemic & Output Formatting Rules
-* Begin the response with: `**[UESF v0.8.0 | Active: /uesf-status | Mode: <Local-Verified | Cloud-Remote | Snapshot-Paste> | Autonomy: A0]**`
+* Begin the response with the active compiled UESF version banner at the top of this skill (`**[UESF vX.Y.Z | Active: uesf-status | Mode: <Local-Verified | Cloud-Remote | Snapshot-Paste> | Autonomy: A0]**`).
 * Strictly separate **Verified Repository Facts** (confirmed by live Git/FS probes or deterministic snapshot probes) from **Recorded Ledger Information** (task/decision tables) and **Unknowns** (`policies/VERIFICATION_POLICY.md`).
 
 ## 6. Guardrails & Non-Overlap Boundaries
