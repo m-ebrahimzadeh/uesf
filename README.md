@@ -20,6 +20,18 @@ Instead of treating an AI coding assistant as a single generalist prompt that ju
 | **3. Session Amnesia Across Chats & Tools** — Opening a new chat or switching tools requires re-explaining your project's architecture, history, and current tasks. | **Automatic Context Snapshots + `/uesf-status`** (`workflows/STATUS_WORKFLOW.md`) automatically maintain a machine-verified `.uesf/CONTEXT_SNAPSHOT.md` on every Git commit so any new local or cloud session can reconstruct full project context in one command. |
 | **4. Agents Grading Their Own Homework** — The same prompt writes code and declares it production-ready without independent review or Git hygiene. | **Separation of Duties (`core/UNIVERSAL_AGENT_OPERATING_MODEL.md`)** separates contracting (`/uesf-cto`), design (`/uesf-architect`), branch-based coding (`/uesf-developer`), and independent verification (`/uesf-qa`, `/uesf-security`, `/uesf-sre`). |
 
+### How UESF Fits Together (30,000-ft Overview)
+```mermaid
+flowchart LR
+    CORE["Domain 1: UESF Core (core/, policies/, protocols/, roles/, workflows/)"] -->|"node bin/uesf.mjs build"| DIST["Compiled Bundles (dist/)"]
+    DIST -->|"install / update (--target, --link)"| AGENTS["Host Coding Agents (~/.claude, ~/.gemini, ~/.codex, ~/.cline, ~/.kilo)"]
+    AGENTS -->|"Onboard (/uesf-init) & Document (/uesf-documentation --readme)"| DOCS["Domain 2: Native Project Docs (README.md, docs/ARCHITECTURE.md ARCH-001)"]
+    AGENTS -->|"Govern & Execute (/uesf-cto, /uesf-architect, /uesf-developer, /uesf-qa)"| CTRL["Domain 3: Project Control Plane (.uesf/ Ledgers & .uesf/.gitignore)"]
+    CTRL -->|"sync-snapshot / pre-commit hook"| SNAP["Machine Snapshot (.uesf/CONTEXT_SNAPSHOT.md)"]
+    SNAP -->|"Resume Anywhere (/uesf-status)"| AGENTS
+```
+*(See `core/FRAMEWORK_ARCHITECTURE.md` [`UESF-CORE-003`] for the full 6-layer dependency model and extension seams.)*
+
 ---
 
 ## 2. 2-Minute Quickstart: Install & Onboard Your First Project
@@ -32,32 +44,34 @@ Run the cross-platform Node.js CLI installer (requires **Node.js >= 18**). It au
   npx --yes github:m-ebrahimzadeh/uesf install
   ```
 
-* **Option B — Install a Specific UESF Version or Tag:**
+* **Option B — Target a Specific Version, Agent, or WSL Environment:**
   ```sh
   npx --yes github:m-ebrahimzadeh/uesf#v0.9.5 install
-  # Or from a local clone:
-  node bin/uesf.mjs install --version 0.9.5
+  # Or target a single agent / force all known agent targets:
+  node bin/uesf.mjs install --version 0.9.5 --target claude-code
+  node bin/uesf.mjs install --target all
   ```
+  *(Inside WSL, run `install` or `update` from a WSL shell so `$HOME` isolates cleanly to your Linux agent directories rather than Windows `%USERPROFILE%`.)*
 
-* **Option C — Local Clone & Contributor CLI:**
+* **Option C — Local Clone, `--link` Mode & Contributor CLI:**
   ```sh
   git clone https://github.com/m-ebrahimzadeh/uesf.git
   cd uesf
-  node bin/uesf.mjs install
+  node bin/uesf.mjs install --link
   ```
-  *(Thin pass-through wrappers `scripts/install.ps1` and `scripts/install.sh` remain available and delegate directly to `bin/uesf.mjs`.)*
+  *(Pass `--link` during local development to symlink rather than copy bundles where supported. Thin pass-through wrappers `scripts/install.ps1` and `scripts/install.sh` also delegate directly to `bin/uesf.mjs`.)*
 
 ### Step 2 — Open Any Project (New or Existing) & Run `/uesf-init`
 Open your target software project in your coding agent and invoke:
 ```text
 /uesf-init
 ```
-*(Or `$uesf-init` in Codex, or /uesf-init.md / Skills tab in Cline; see Section 3.3 for exact per-agent syntax.)*
+*(Or `$uesf-init` in Codex, <code>/uesf-init.md</code> / Skills tab in Cline, or `node bin/uesf.mjs init-project [path]` from the CLI; see Section 3.3 for exact per-agent syntax.)*
 
 What `/uesf-init` (`workflows/INIT_WORKFLOW.md`) does automatically:
 1. **Audits in Read-Only Mode (`A0` First)**: Inspects your project's tech stack, directory structure, build/test commands, and existing documentation in `docs/` without modifying any files.
-2. **Asks for Your Confirmation**: Presents a plain-English summary of the proposed setup and waits for your approval.
-3. **Scaffolds `.uesf/` & Automatic Snapshot Hook (`A1`)**: Creates a lightweight `.uesf/` control plane (`EXTENSION.md`, `KNOWLEDGE_MAP.md`, `ACTIVE_TASKS.md`, `DECISION_LOG.md`, `CONTEXT_SNAPSHOT.md`, plus the gitignored `handoffs/` spool and `.gitignore` entry) and wires `.uesf/bin/uesf.mjs` + a Git `pre-commit` hook that keeps `.uesf/CONTEXT_SNAPSHOT.md` up to date on every commit.
+2. **Asks for Your Confirmation**: Presents a plain-English summary of the proposed setup (including whether an `ARCH-001` architecture document already exists or `TASK-002` `PROPOSED` should be seeded for `/uesf-architect`) and waits for your approval.
+3. **Scaffolds `.uesf/` & Non-Destructive Snapshot Hook (`A1`)**: Creates the lightweight `.uesf/` control plane (`EXTENSION.md`, `KNOWLEDGE_MAP.md`, `ACTIVE_TASKS.md`, `DECISION_LOG.md`, `CONTEXT_SNAPSHOT.md`, `.uesf/.gitignore`, and local `handoffs/` spool), installs `.uesf/bin/uesf.mjs` + `.uesf/scripts/sync-snapshot.{ps1,sh}`, and installs or appends cleanly to `.git/hooks/pre-commit` without overwriting existing project hooks.
 
 ### Step 3 — Use the 4-Step Daily Engineering Loop
 1. **Discover (`/uesf-discovery`)**: Brainstorm new features or changes in read-only mode (`A0`) until you approve the direction.
@@ -100,9 +114,9 @@ Starting in `v0.7.0` (`DEC-028`, `DEC-029`), `bin/uesf.mjs` installs UESF via ea
 | **Gemini CLI** | `~/.gemini/skills/` | Type `/uesf-discovery`, `/uesf-cto`, `/uesf-developer`, `/uesf-init`, `/uesf-status`, `/uesf-handoff` (or `/skills list`) |
 | **Antigravity (VS Code)** | `~/.gemini/config/skills/` | Type `/uesf-discovery`, `/uesf-cto`, `/uesf-developer`, `/uesf-init`, `/uesf-status`, `/uesf-handoff` (or automatic skill matching) |
 | **Kilo Code** | `~/.kilo/skills/` | Type `/uesf-discovery`, `/uesf-cto`, `/uesf-developer`, `/uesf-init`, `/uesf-status`, `/uesf-handoff` (or Skills settings) |
-| **Cline** | `~/.cline/skills/` & `~/Documents/Cline/Workflows/` | Type /uesf-discovery.md, /uesf-status.md in chat or toggle in Cline Skills tab |
+| **Cline** | `~/.cline/skills/` & `~/Documents/Cline/Workflows/` | Type <code>/uesf-discovery.md</code>, <code>/uesf-status.md</code> in chat or toggle in Cline Skills tab |
 | **Codex CLI** | `~/.codex/skills/` | Run `Force reload skills` (or restart), then invoke `$uesf-discovery`, `$uesf-cto`, `$uesf-developer`, `$uesf-init`, `$uesf-status`, `$uesf-handoff` (or `/`) |
-| **Gemini Cloud Chat** | Remote GitHub Raw / Snapshot Paste (`adapters/gemini-strategic-workspace/ADAPTER.md`) | Start session with `/uesf:status <owner/repo> [branch]` (or paste `.uesf/CONTEXT_SNAPSHOT.md`) |
+| **Gemini Cloud Chat** | Remote GitHub Raw / Snapshot Paste (`adapters/gemini-strategic-workspace/ADAPTER.md`) | Start session with `/uesf-status <owner/repo> [branch]` (or paste `.uesf/CONTEXT_SNAPSHOT.md`) |
 
 ---
 
@@ -114,13 +128,13 @@ Starting in `v0.7.0` (`DEC-028`, `DEC-029`), `bin/uesf.mjs` installs UESF via ea
    /uesf-discovery I want to add webhook retry handling with dead-letter storage, but I'm not sure whether to use our existing Postgres database or Redis.
    ```
    *The Discovery agent inspects your `.uesf/EXTENSION.md` and `docs/`, challenges assumptions, compares Postgres vs. Redis against your current stack, flags any architectural conflicts, and iterates with you without editing a single file.*
-2. **Approve & Contract (`A2`)**:
-   Once you reply `"Approved"`, switch to `/uesf-cto` (or ask the CTO in your strategic chat) to issue a bounded Task Contract (`TASK-005`) in `.uesf/ACTIVE_TASKS.md` and log the database choice in `.uesf/DECISION_LOG.md`.
-3. **Implement & Verify (`A1`/`A2`)**:
+2. **Contract & Design Modular Boundaries (`A2` / `A1`)**:
+   Once you reply `"Approved"`, run `/uesf-cto` to issue a bounded Task Contract (`TASK-005`) in `.uesf/ACTIVE_TASKS.md` and log key architectural decisions in `.uesf/DECISION_LOG.md`. For structural changes, run `/uesf-architect` to define module seams and keep `docs/ARCHITECTURE.md` (`ARCH-001`) aligned before coding.
+3. **Implement, Verify & Update Docs (`A1`/`A2`)**:
    ```text
    /uesf-developer Execute TASK-005 on branch feat/TASK-005-webhook-retries.
    ```
-   *After implementation, run `/uesf-qa` to independently verify acceptance criteria and `/uesf-handoff` to package the evidence.*
+   *After implementation, run `/uesf-qa` to independently verify acceptance criteria, `/uesf-documentation --readme` if user-facing onboarding changed, and `/uesf-handoff` to package evidence.*
 
 ### Walkthrough 2: Resuming Work in a Fresh IDE Session or Cloud Chat (`/uesf-status`)
 * **In a Local Coding Agent (General Resume)**:
@@ -135,20 +149,25 @@ Starting in `v0.7.0` (`DEC-028`, `DEC-029`), `bin/uesf.mjs` installs UESF via ea
   *Reconstructs project status AND uses `.uesf/KNOWLEDGE_MAP.md` to selectively load only the architecture/spec files in `docs/` relevant to `TASK-005`.*
 * **In a Cloud Chat Without Local Disk Access**:
   ```text
-  /uesf:status my-org/my-repo main
+  /uesf-status my-org/my-repo main
   ```
   *Fetches `.uesf/CONTEXT_SNAPSHOT.md` from GitHub (or prompts you to drop `.uesf/CONTEXT_SNAPSHOT.md` if the repo is private and unconnected), giving the cloud chat complete project awareness in one step.*
 
-### Walkthrough 3: Onboarding an Existing Project Under Active Development (`/uesf-init`)
-1. Open your existing repository in VS Code / Claude Code / Gemini CLI and run `/uesf-init`.
-2. The agent inspects your codebase in `A0` read-only mode, discovers your existing documentation in `docs/` (leaving those files right where they are), detects your test/build commands, and shows you a proposed onboarding summary.
-3. Reply `"Approved"`—the agent creates `.uesf/{EXTENSION.md, KNOWLEDGE_MAP.md, ACTIVE_TASKS.md, DECISION_LOG.md, CONTEXT_SNAPSHOT.md}` and installs `.git/hooks/pre-commit`.
+### Walkthrough 3: Onboarding an Existing Project & Upgrading Its `README.md`
+1. Open your repository in VS Code, Claude Code, Codex CLI, or Gemini CLI and run `/uesf-init` (or bootstrap the scaffolding files directly via `node bin/uesf.mjs init-project [path]`).
+2. The agent inspects your codebase in `A0` read-only mode, discovers existing `docs/` without moving files, checks for an existing architecture doc (`ARCH-001` — seeding `TASK-002` as `PROPOSED` in `.uesf/ACTIVE_TASKS.md` when missing), detects build/test commands, and awaits your `"Approved"` confirmation.
+3. On approval, it creates `.uesf/{EXTENSION.md, KNOWLEDGE_MAP.md, ACTIVE_TASKS.md, DECISION_LOG.md, CONTEXT_SNAPSHOT.md}`, writes `.uesf/.gitignore` (ignoring transient `handoffs/`), and safely installs or appends `.git/hooks/pre-commit` without clobbering existing project hooks.
+4. Generate or refresh your repository's newcomer front door anytime with read-first confirmation:
+   ```text
+   /uesf-documentation --readme
+   ```
+   *Audits your live repository, proposes an `A0` `README.md` outline tailored to your project type, and applies it only after your approval without duplicating deep specs from `docs/ARCHITECTURE.md` or `.uesf/EXTENSION.md`.*
 
 ---
 
 ## 5. How Project Knowledge Is Organized (The 3-Domain Model)
 
-UESF never mixes its own framework files with your application code and never forces you to move your existing `docs/` into a proprietary folder (`policies/SOURCE_OF_TRUTH_POLICY.md`):
+UESF separates framework specifications (`Domain 1`), permanent project documentation (`Domain 2`), and operational state (`Domain 3`) with strict non-overlap boundaries (`policies/SOURCE_OF_TRUTH_POLICY.md`, `core/FRAMEWORK_ARCHITECTURE.md`):
 
 ```text
 your-project/
@@ -159,6 +178,7 @@ your-project/
 │   ├── product/                     # Product requirements (PRDs)
 │   └── ROADMAP.md                   # High-level product roadmap
 └── .uesf/                           # DOMAIN 3: Operational State & Governance Control Plane
+    ├── .gitignore                   # Gitignore rules isolating transient local .uesf/handoffs/
     ├── EXTENSION.md                 # Concise delta-only profile, quality gates & pointer to ARCH-001
     ├── KNOWLEDGE_MAP.md             # Routing index pointing to README.md & docs/... so agents load on demand
     ├── ACTIVE_TASKS.md              # Active task contracts (TASK-001, TASK-002...) & states
@@ -168,7 +188,8 @@ your-project/
     ├── bin/
     │   └── uesf.mjs                 # Standalone zero-dependency snapshot engine installed by init-project
     └── scripts/
-        └── sync-snapshot.ps1        # Thin local wrapper invoking .uesf/bin/uesf.mjs via .git/hooks/pre-commit
+        ├── sync-snapshot.ps1        # Windows wrapper invoking .uesf/bin/uesf.mjs via .git/hooks/pre-commit
+        └── sync-snapshot.sh         # POSIX/macOS/Linux/WSL wrapper invoking .uesf/bin/uesf.mjs via pre-commit
 ```
 *(Meanwhile, **Domain 1 — Universal UESF Knowledge** lives cleanly in your central UESF clone and compiled `dist/` skill bundles, tracked in `~/.uesf/install-state.json`.)*
 
@@ -177,27 +198,33 @@ your-project/
 ## 6. Updating, Maintaining & Verifying UESF
 
 ### Installing & Updating UESF Across Coding Agents
-Run `install` or `update` at any time via `npx` or a local clone to refresh all detected coding agents and clean up any legacy duplicate artifacts:
+Run `install` or `update` at any time via `npx` or a local clone to refresh detected coding agents (or target `--target <auto|all|name>`) and clean up any legacy duplicate artifacts:
 ```sh
 npx --yes github:m-ebrahimzadeh/uesf update
-# Or from a local clone:
+# Or from a local clone (supports --version <ver>, --target <auto|all|name>, --link):
 cd path/to/uesf
 git pull
-node bin/uesf.mjs update
+node bin/uesf.mjs update --target auto
 ```
 *(Your downstream projects' `.uesf/` task and decision ledgers live inside their own repositories and are never overwritten when you update UESF.)*
 
+### Initializing Downstream `.uesf/` Scaffolding from the CLI (`init-project`)
+```sh
+node bin/uesf.mjs init-project [path]
+```
+Idempotently scaffolds `.uesf/bin/uesf.mjs`, `.uesf/scripts/sync-snapshot.ps1`, `.uesf/scripts/sync-snapshot.sh`, `.uesf/.gitignore`, and the `.git/hooks/pre-commit` snapshot hook (appending safely if an existing hook is already present).
+
 ### Checking If Installed Agents Are Up to Date (`check`)
 ```sh
-node bin/uesf.mjs check
+node bin/uesf.mjs check [--target <auto|all|name>]
 # Or without a local clone:
 npx --yes github:m-ebrahimzadeh/uesf check
 ```
-Verifies all 12 `uesf-<name>/SKILL.md` files exist in each detected agent's `skills/` directory, match `dist/manifest.json`'s `source_sha256_short` in their `<!-- UESF-BUNDLE-METADATA: ... -->` footer, pass strict 2-key YAML frontmatter checks, and have zero legacy duplicate folders or stray `.uesf-manifest.json` files.
+Verifies all 12 `uesf-<name>/SKILL.md` files exist in each detected (or `--target`) agent's `skills/` directory, match `dist/manifest.json`'s `source_sha256_short` in their `<!-- UESF-BUNDLE-METADATA: ... -->` footer, pass strict 2-key YAML frontmatter checks, and have zero legacy duplicate folders or stray `.uesf-manifest.json` files.
 
 ### Diagnosing & Repairing Host Installations (`doctor`)
 ```sh
-node bin/uesf.mjs doctor
+node bin/uesf.mjs doctor [--target <auto|all|name>]
 # Automatically remove legacy duplicates/manifests and re-sync affected agents:
 node bin/uesf.mjs doctor --fix
 ```
@@ -207,7 +234,7 @@ Sweeps `$HOME` for legacy duplicate command/workflow directories, stray `.uesf-m
 ```sh
 # Remove UESF skills from all agent directories and delete ~/.uesf/install-state.json:
 node bin/uesf.mjs uninstall
-# Remove from a single agent or unwire a downstream project's automation scripts/hooks:
+# Remove from a single agent (--target <agent|all>) or unwire a downstream project's scripts/hooks:
 node bin/uesf.mjs uninstall --target claude-code
 node bin/uesf.mjs uninstall --project path/to/your-project
 ```
@@ -217,6 +244,7 @@ Safely removes only `uesf-*` directories, legacy UESF command/workflow paths, an
 If you modify any canonical specification inside `core/`, `policies/`, `protocols/`, `roles/`, `workflows/`, `adapters/`, `extensions/`, or `templates/`:
 ```powershell
 node bin/uesf.mjs build
+node bin/uesf.mjs sync-snapshot
 powershell -NoProfile -ExecutionPolicy Bypass -File management/validation/audit.ps1
 ```
 
@@ -225,7 +253,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File management/validation/audit.
 ## 7. Framework Architecture & Master Specification Index (59 Canonical Documents)
 
 ### 7.1 Scope & Responsibilities
-* **Purpose & Scope**: Serves as the canonical root entrypoint, newcomer onboarding guide, and master specification index for UESF (`core/UNIVERSAL_AGENT_OPERATING_MODEL.md`).
+* **Purpose & Scope**: Serves as the canonical root entrypoint, newcomer onboarding guide, and master specification index for UESF (`core/UNIVERSAL_AGENT_OPERATING_MODEL.md`, `core/FRAMEWORK_ARCHITECTURE.md`).
 * **Discovery Role**: Conducts iterative pre-specification feature discovery (`A0` read-only) until explicit human confirmation (`protocols/FEATURE_DISCOVERY_PROTOCOL.md`).
 * **CTO**: Curates and approves canonical framework specifications, governs the roadmap, and resolves cross-functional or architectural conflicts (`policies/GOVERNANCE_POLICY.md`).
 * **Documentation & DevOps Roles**: Maintain structural formatting, cross-reference integrity, and automated `dist/` / `management/CONTEXT_SNAPSHOT.md` synchronization (`protocols/KNOWLEDGE_SYNCHRONIZATION.md`).
@@ -260,7 +288,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File management/validation/audit.
    * `workflows/STATUS_WORKFLOW.md` (`UESF-WKFL-003` — `/uesf-status`)
 6. **Layer 5 — Platform Adapters & Compiled Distribution (`adapters/`, `bin/`, `scripts/`, `dist/`)**:
    * `adapters/README.md` (`UESF-ADPT-001`), `adapters/antigravity-vscode/ADAPTER.md` (`UESF-ADPT-002`), `adapters/gemini-strategic-workspace/ADAPTER.md` (`UESF-ADPT-003`), `adapters/generic-cli-mcp/ADAPTER.md` (`UESF-ADPT-004`)
-   * Automation & Distribution: `package.json`, `bin/uesf.mjs`, `scripts/sync-snapshot.ps1`, `scripts/build-dist.ps1`, `scripts/install.ps1`, and compiled 12-command bundles in `dist/`
+   * Automation & Distribution: `package.json`, `bin/uesf.mjs`, `scripts/sync-snapshot.ps1`, `scripts/sync-snapshot.sh`, `scripts/build-dist.ps1`, `scripts/build-dist.sh`, `scripts/install.ps1`, `scripts/install.sh`, `scripts/hooks/pre-commit`, and compiled 12-command bundles in `dist/`
 7. **Layer 6 — Project-Specific Extensions (`extensions/`)**:
    * `extensions/README.md` (`UESF-EXT-001`), `extensions/example-web-service/EXTENSION.md` (`UESF-EXT-002`)
 8. **Layer-Targeted Reusable Artifact Templates (`templates/`)**:

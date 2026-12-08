@@ -3,7 +3,7 @@
 > Generated deterministically by `bin/uesf.mjs sync-snapshot` per `policies/SOURCE_OF_TRUTH_POLICY.md` (`DEC-023`, `DEC-026`).
 > * **Canonical Control Plane**: `management/`
 > * **Snapshot Version**: `0.9.5`
-> * **Source-Ledger-SHA256**: `0b76f37a2a7406bfe58a2c745bd8de2705351e8b91e174ac4131a66694dde69a` (`0b76f37a2a74`)
+> * **Source-Ledger-SHA256**: `3aa2c5272466d4a605a96f2da9a04ffffb372041819b8f1846e68d683e99bceb` (`3aa2c5272466`)
 > * **Last Ledger Update**: `2026-12-08`
 
 ## 1. Empirically Verified Repository Facts (`[VERIFIED_BY_GIT_AND_FS_PROBE]`)
@@ -12,7 +12,7 @@
 * **Missing Registered Files on Disk**: `0`
 * **Unindexed Canonical Markdown Files on Disk**: `0`
 * **Header-to-Registry Version Mismatches**: `0`
-* **Total Recorded Tasks (`ACCEPTED` / Total)**: `38 / 38`
+* **Total Recorded Tasks (`ACCEPTED` / Total)**: `39 / 39`
 * **Total Recorded Decisions (`DEC-*`)**: `36`
 * **Unresolved Open Questions (`OQ-*`)**: `0`
 
@@ -123,9 +123,10 @@ Covers all tasks across UESF development phases (`protocols/TASK_CONTRACT_PROTOC
 | `TASK-035` | Implement Non-Destructive, Maturity-Adaptive Existing-Repository Onboarding & Downstream Snapshot Reliability (`DSC-007`) | Developer | CTO | Engineering Workspace | `A1` | `ACCEPTED` | `EV-TASK-035-01` (`management/handoffs/HO-TASK-035-02.md`, commit `9bbfecf`, merged to `main` and tagged `v0.9.3` per `DEC-034`). |
 | `TASK-036` | Fix WSL / `npm 9.x` `npx` Compatibility & Harden WSL Adapter Detection and Zero-Target Feedback (`DSC-008`) | Developer | CTO | Engineering Workspace | `A1` | `ACCEPTED` | `EV-TASK-036-01` (`management/handoffs/HO-TASK-036-02.md`, commit `74ef853`, merged to `main` and tagged `v0.9.4` per `DEC-035`). |
 | `TASK-037` | Integrate Proportional Modularity Principle, `/uesf-documentation --readme` Mode & Canonical Living Architecture Blueprint (`docs/ARCHITECTURE.md`) (`DSC-009`) | Developer / Architect / Documentation | QA / CTO | Engineering Workspace | `A1` | `ACCEPTED` | `EV-TASK-037-01` (`management/handoffs/HO-TASK-037-02.md`, commit `6b74113`, QA `PASS`, merged to `main` and tagged `v0.9.5` per `DEC-036`). |
+| `TASK-038` | Upgrade UESF Core `README.md` (`UESF-CORE-001`) with Mermaid Topology, Normalized `/uesf-status` Syntax, CLI Options & `v0.9.5` Walkthroughs (`Direct Track`) | Documentation | CTO | Engineering Workspace | `A1` | `ACCEPTED` | `EV-TASK-038-01` (`management/handoffs/HO-TASK-038-02.md`, commit `dbd2aa6`, accepted by CTO and merged to `main`). |
 
 ## 5. Active Outbound Task Contract Queue
-* Milestones M1 (`v0.1.0`) through M9.5 (`v0.9.5`, `TASK-000`–`TASK-037`) are **COMPLETED, VERIFIED, AND ACCEPTED** on `main` (tagged `v0.9.5`).
+* Milestones M1 (`v0.1.0`) through M9.5 (`v0.9.5`, `TASK-000`–`TASK-037`) and documentation upgrade `TASK-038` (`UESF-CORE-001`) are **COMPLETED, VERIFIED, AND ACCEPTED** on `main` (tagged `v0.9.5`).
 * All 12 UESF skills (`/uesf-discovery`, `/uesf-cto`, `/uesf-architect`, `/uesf-developer`, `/uesf-qa`, `/uesf-devops`, `/uesf-security`, `/uesf-sre`, `/uesf-documentation`, `/uesf-init`, `/uesf-handoff`, `/uesf-status`) are compiled in `dist/` and managed across native agent `skills/` directories (plus flat `~/Documents/Cline/Workflows/uesf-<name>.md` `/` menu workflow triggers in Cline) via `bin/uesf.mjs` and `~/.uesf/install-state.json`.
 * Operational handoffs across sessions and environments exchange paired odd/even Markdown files inside the gitignored flat `<ctrlDir>/handoffs/` spool (`management/handoffs/` in UESF, `.uesf/handoffs/` in downstream projects) per `protocols/HANDOFF_PROTOCOL.md` (`0.4.0`) and `DEC-031`/`DEC-033`.
 * Any future feature proposal or architectural enhancement enters through Track 1 Iterative Discovery (`protocols/FEATURE_DISCOVERY_PROTOCOL.md`, `roles/discovery/SKILL.md`) locked at `A0` until explicit human confirmation.
@@ -294,4 +295,4 @@ Covers all 59 canonical Markdown documents across the UESF repository (`policies
 
 ## 3. Automated Discrepancy & Drift Audit (`[DRIFT_CHECK]`)
 * **Drift Audit Verdict**: `CLEAN (0 discrepancies between canonical ledgers and on-disk specification tree)`
-* **Cloud / Remote Session Note**: When reading this file remotely without local `CAP-FS`/`CAP-GIT`, treat Section 1 as verified at the time of the commit that produced `Source-Ledger-SHA256: 0b76f37a2a74`, treat Section 2 as `[REPORTED — Remote Ledger]`, and treat any uncommitted local working-tree edits as `[UNKNOWN — Local FS Unavailable]`.
+* **Cloud / Remote Session Note**: When reading this file remotely without local `CAP-FS`/`CAP-GIT`, treat Section 1 as verified at the time of the commit that produced `Source-Ledger-SHA256: 3aa2c5272466`, treat Section 2 as `[REPORTED — Remote Ledger]`, and treat any uncommitted local working-tree edits as `[UNKNOWN — Local FS Unavailable]`.
